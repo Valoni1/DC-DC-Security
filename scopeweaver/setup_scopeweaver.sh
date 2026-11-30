@@ -81,6 +81,18 @@ else
     echo "      then test from the UI or: docker compose -f $SRC/docker-compose.yml -f $SRC/docker-compose.override.yml exec scopeweaver sh"
 fi
 
+echo "===== 7. egress lock (containment) ====="
+# Stop the agent leaving the lab (reach only the attack segment + the LLM API).
+# Needs root for iptables; re-applied on every setup since the rules are not
+# persistent across a host reboot.
+if sudo -n true 2>/dev/null || [ "$(id -u)" = 0 ]; then
+    sudo ./restrict_egress.sh || echo "WARNING: egress lock failed; run 'sudo ./scopeweaver/restrict_egress.sh' by hand."
+else
+    echo "Apply the egress lock now (it needs sudo):"
+    echo "    sudo ./scopeweaver/restrict_egress.sh"
+    sudo ./restrict_egress.sh || echo "WARNING: egress lock not applied; run it by hand before any engagement."
+fi
+
 echo
 echo "Done. UI: http://localhost:8787"
 echo "Reach it with an SSH tunnel from your machine (do not expose ser10 to the internet):"

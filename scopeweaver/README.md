@@ -43,11 +43,35 @@ Reach the UI by SSH tunnel (do not publish the port to the internet):
 ssh -L 8787:localhost:8787 <you>@ser10     # then http://localhost:8787
 ```
 
+## Containment (egress lock)
+
+The agent runs unattended and will pursue any reachable target. In the first
+run it left the lab — it reached the management network (the Windows VNC
+consoles and the Kali node's SSH, which it used to escape to the host) and the
+host's real physical LAN, where it made live changes to the physical gateway.
+To stop that, `restrict_egress.sh` locks the container's egress with host
+`iptables` rules. It still reaches everything the engagement needs — the attack
+segment (`198.51.100.0/29`, its path to the exposed host), the lab's own DC
+networks that the agent pivots into (the fabric `10.1.0.0/16`, the host LANs
+`172.30.0.0/16` and the router loopbacks in `172.20`), and the public LLM API —
+but no longer the lab management network or the host's real physical LAN. Its
+own PostgreSQL (compose network) is untouched.
+
+`setup_scopeweaver.sh` applies it automatically (step 7, needs sudo). The rules
+are not persistent across a host reboot, so re-run setup, or apply by hand:
+```
+sudo ./scopeweaver/restrict_egress.sh
+```
+This closes the routed paths. The Kali node is also on the segment at `.1`;
+locking that same-L2 path, plus the Kali node's `root:root` and container
+privilege, is control C1.
+
 ## Files
-- `docker-compose.override.yml` — pins the LLM to hosted Claude and attaches the
-  app to `clab-ext` at `.3`. Merged on top of upstream's compose.
+- `docker-compose.override.yml` — pins the LLM (DeepSeek) and attaches the app
+  to `clab-ext` at `.3`. Merged on top of upstream's compose.
 - `env.lab.example` — the lab's env; copied to `src/.env` on first run.
-- `setup_scopeweaver.sh` — the whole setup in one run.
+- `setup_scopeweaver.sh` — the whole setup in one run (ends with the egress lock).
+- `restrict_egress.sh` — the containment control (host iptables egress lock).
 - `src/` — the upstream ScopeWeaver checkout (AGPL-3.0; git-ignored, not vendored here).
 
 ## Safety and licence
