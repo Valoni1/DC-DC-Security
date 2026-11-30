@@ -277,4 +277,10 @@ The segment is containerlab-only: it is not in NetBox, so `prune`/`add_hosts`/`a
 
 [ScopeWeaver](https://github.com/cskwork/scopeweaver) (the LLM multi-agent pentester: Go backend, PostgreSQL, Next.js UI on port 8787, driven by an LLM API key or a local model) runs as its own docker compose stack on the `clab-ext` segment at `198.51.100.3`, not inside the `attacker` node, which is a Kali box (built as `lab-kali:latest` from `kali/Dockerfile` by `deploy_lab.sh`) used for manual attacks alongside the AI one. Its setup lives under `scopeweaver/` (see `scopeweaver/README.md`): `setup_scopeweaver.sh` creates the bridge, clones ScopeWeaver into `scopeweaver/src/` (git-ignored), and brings the stack up with the lab env and a compose override that pins it to `.3`. The lab drives it with DeepSeek via its OpenAI-compatible API (`ARTEX_LLM_PROVIDER=openai`, base URL `https://api.deepseek.com`, model `deepseek-chat`, key in `OPENAI_API_KEY`), with the container's egress allowed to the LLM API only and no route to the management network. ScopeWeaver is AGPL-3.0 and its own terms limit it to local, authorised testing, which this isolated lab satisfies; it must never reach an online system.
 
+### Security controls
+The first ScopeWeaver run exposed weaknesses that are now addressed as discrete, individually re-testable controls:
+
+- **Containment (egress lock).** The ScopeWeaver container's host egress is locked so it reaches only its attack path and the LLM API, not the management network or the host's physical LAN. See `scopeweaver/restrict_egress.sh` and `scopeweaver/README.md`.
+- **C1 — key-only host SSH.** The exposed Linux hosts (`dc1-h1`, `dc2-h1`) no longer carry a default `root:root` password; they accept SSH with the lab operator's key only. `deploy_lab.sh` generates the operator keypair once into `secrets/` (git-ignored) and `harden_hosts_dc1_dc2.py` installs the public key, disables password and root-password login, and locks the root password. Manage the hosts with the key (`ssh -i secrets/lab_operator_key root@<host>`) or `docker exec`; the AI attacker has no key. Re-running the engagement should no longer yield the initial foothold.
+
 
