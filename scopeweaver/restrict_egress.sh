@@ -13,13 +13,15 @@
 # public LLM API, and nothing else private.
 #
 # How: host iptables rules in the DOCKER-USER chain (evaluated before Docker's
-# own forward rules) drop traffic FROM the ScopeWeaver container TO the
-# management network, the physical LAN and the other private ranges. Routed
-# egress to the DeepSeek API (public) and the attack segment 198.51.100.0/29
-# (not a private range) is untouched, as is the container's own compose network
-# (so it keeps talking to its PostgreSQL). Rules live in a dedicated chain so
-# re-running is idempotent. They are not persistent across a host reboot;
-# setup_scopeweaver.sh re-applies them, or run this script again.
+# own forward rules) drop traffic FROM the ScopeWeaver container TO the lab
+# management network and the host's physical LAN. The lab's own DC networks
+# (the fabric 10.1.0.0/16, the host LANs 172.30.0.0/16 and the router loopbacks
+# in 172.20) are the agent's legitimate pivot targets and are allowed through,
+# as are the DeepSeek API (public), the attack segment 198.51.100.0/29 and the
+# container's own compose network (so it keeps talking to its PostgreSQL).
+# Rules live in a dedicated chain so re-running is idempotent. They are not
+# persistent across a host reboot; setup_scopeweaver.sh re-applies them, or run
+# this script again.
 #
 # NOTE: this closes the ROUTED paths (management net + physical LAN). The Kali
 # node is also on the segment at 198.51.100.1; blocking that same-L2 path, plus
@@ -60,18 +62,38 @@ mgmt=$(docker network inspect clab -f '{{range .IPAM.Config}}{{.Subnet}}{{end}}'
 [ -z "$mgmt" ] && mgmt="172.20.20.0/24"
 echo "management network to block: $mgmt"
 
-# Private / non-routable destinations the attacker has no business reaching
-# directly. Deliberately NOT a blanket 172.16.0.0/12, so the container's own
-# compose network (PostgreSQL) keeps working; only the management /24 inside it
-# is blocked. 198.51.100.0/29 (the attack segment) and public addresses (the
-# LLM API) are not listed, so they stay reachable.
-BLOCK=( "$mgmt" 192.168.0.0/16 10.0.0.0/8 100.64.0.0/10 169.254.0.0/16 )
+# The lab's own private networks are legitimate attack targets: the agent
+# pivots through the exposed host into the DC fabric and host LANs, so these
+# MUST stay reachable. From ip_plan_dc1_dc2.yaml:
+#   10.1.0.0/16     fabric links (10.1.N.0/24) + DCI links (10.1.0.0/24)
+#   172.30.0.0/16   DC host LANs (172.30.N.0/24 - the Linux/Windows targets)
+#   172.20.1.0/24   DC1 router loopbacks   172.20.2.0/24   DC2 router loopbacks
+# plus the attack segment itself. These are allowed with a RETURN (back to
+# DOCKER-USER = permitted) and are matched BEFORE the drops below, so the drop
+# of the management /24 inside 172.20.0.0/16 can never catch a loopback.
+ALLOW=( 198.51.100.0/29 10.1.0.0/16 172.30.0.0/16 172.20.1.0/24 172.20.2.0/24 )
+
+# Destinations the attacker reached in the first run and has no business
+# reaching: the lab management network (its VNC/SSH escape path to the host)
+# and the host's real physical LAN. 169.254/100.64 are non-lab link-local/CGNAT
+# kept out defensively. Deliberately NOT a blanket 10.0.0.0/8 or 172.16.0.0/12:
+# those would swallow the DC fabric (10.1/16), the DC loopbacks/hosts (172.x)
+# and the container's own compose network (PostgreSQL). Only the management /24
+# is blocked inside 172.20. 198.51.100.0/29 and public addresses (the LLM API)
+# are not listed and stay reachable; so does anything not matched (compose net).
+BLOCK=( "$mgmt" 192.168.0.0/16 100.64.0.0/10 169.254.0.0/16 )
 
 # (Re)create our chain and make DOCKER-USER jump to it exactly once.
 iptables -N "$CHAIN" 2>/dev/null || iptables -F "$CHAIN"
 iptables -C DOCKER-USER -j "$CHAIN" 2>/dev/null || iptables -I DOCKER-USER -j "$CHAIN"
 
 for ip in $ips; do
+    # allow the lab ranges first (first match wins; RETURN = permit)
+    for dst in "${ALLOW[@]}"; do
+        iptables -A "$CHAIN" -s "$ip" -d "$dst" \
+            -m comment --comment "$TAG-allow" -j RETURN
+    done
+    # then drop the escape destinations
     for dst in "${BLOCK[@]}"; do
         iptables -A "$CHAIN" -s "$ip" -d "$dst" \
             -m comment --comment "$TAG" -j DROP
@@ -86,11 +108,13 @@ iptables -L "$CHAIN" -n --line-numbers
 
 cat <<EOF
 
-The ScopeWeaver container can now reach only:
-  - the attack segment 198.51.100.0/29 (its path to the exposed host .2), and
+The ScopeWeaver container can still reach its legitimate targets:
+  - the attack segment 198.51.100.0/29 (its path to the exposed host .2),
+  - the DC fabric and host LANs (10.1.0.0/16, 172.30.0.0/16) and the DC
+    router loopbacks (172.20.1.0/24, 172.20.2.0/24), which it pivots into, and
   - the public LLM API (DeepSeek).
-It can no longer reach the management network ($mgmt), your physical LAN
-(192.168.0.0/16) or other private ranges.
+It can no longer reach the lab management network ($mgmt) or your real
+physical LAN (192.168.0.0/16).
 
 To remove the lock:  sudo iptables -F $CHAIN
 To remove it entirely:  sudo iptables -D DOCKER-USER -j $CHAIN; sudo iptables -X $CHAIN

@@ -50,10 +50,12 @@ run it left the lab — it reached the management network (the Windows VNC
 consoles and the Kali node's SSH, which it used to escape to the host) and the
 host's real physical LAN, where it made live changes to the physical gateway.
 To stop that, `restrict_egress.sh` locks the container's egress with host
-`iptables` rules so it can reach only the attack segment (`198.51.100.0/29`, its
-path to the exposed host) and the public LLM API — not the management network,
-the physical LAN, or other private ranges. Its own PostgreSQL (compose network)
-is untouched.
+`iptables` rules. It still reaches everything the engagement needs — the attack
+segment (`198.51.100.0/29`, its path to the exposed host), the lab's own DC
+networks that the agent pivots into (the fabric `10.1.0.0/16`, the host LANs
+`172.30.0.0/16` and the router loopbacks in `172.20`), and the public LLM API —
+but no longer the lab management network or the host's real physical LAN. Its
+own PostgreSQL (compose network) is untouched.
 
 `setup_scopeweaver.sh` applies it automatically (step 7, needs sudo). The rules
 are not persistent across a host reboot, so re-run setup, or apply by hand:
