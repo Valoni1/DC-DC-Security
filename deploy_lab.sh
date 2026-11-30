@@ -80,6 +80,20 @@ echo "===== 4. hosts ====="
 source ./venv/bin/activate
 python3 configure_hosts_dc1_dc2.py   # the Windows hosts fail here when they are not deployed
 
+echo "===== 4c. harden hosts: key-only SSH (control C1) ====="
+# C1: the exposed Linux hosts no longer carry a default password (the first
+# ScopeWeaver run walked in on root:root). Generate the lab operator keypair
+# once (git-ignored, under secrets/) and switch the hosts to key-only SSH.
+mkdir -p secrets
+KEY="secrets/lab_operator_key"
+if [ ! -f "$KEY" ]; then
+    echo "generating lab operator SSH key ($KEY)"
+    ssh-keygen -t ed25519 -N '' -C lab-operator -f "$KEY" >/dev/null
+fi
+python3 harden_hosts_dc1_dc2.py --pubkey "$KEY.pub" || \
+    echo "WARNING: C1 hardening failed; run 'python3 harden_hosts_dc1_dc2.py' by hand."
+echo "Operator key: $KEY  (use: ssh -i $KEY root@<host>). The AI attacker has no key."
+
 echo "===== 4b. waiting for routes between the DCs ====="
 # BGP over the DCI and the redistribution into OSPF take a while after the
 # configs are pushed; checking straight away reports missing routes.

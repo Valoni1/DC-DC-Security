@@ -22,6 +22,10 @@ clab-*/
 .env
 *.local.env
 
+# Lab operator SSH keypair (control C1, key-only host SSH); generated per lab
+# by deploy_lab.sh, never committed
+secrets/
+
 # Rendered by config_mgmt/configure.py on every run
 config_mgmt/configs/
 *.log

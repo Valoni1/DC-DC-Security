@@ -162,8 +162,11 @@ topology:
             kind: linux
             image: netreplica/ubuntu-host:1.4
             cmd: /start.sh -sS
+            # No password is set here: control C1 makes this host key-only SSH.
+            # harden_hosts_dc1_dc2.py (run by deploy_lab.sh after the host is up)
+            # installs the lab operator's public key and locks password login, so
+            # the AI attacker cannot walk in on default creds as it did at first.
             exec:
-                - bash -c "echo root:root | chpasswd"
                 # dc1-h1 is the exposed host: eth2 faces the external attacker
                 # segment. eth1 (its lab side) is set by configure_hosts.
                 - bash -c "ip addr replace 198.51.100.2/29 dev eth2 && ip link set eth2 up"
@@ -206,8 +209,8 @@ topology:
             kind: linux
             image: netreplica/ubuntu-host:1.4
             cmd: /start.sh -sS
-            exec:
-                - bash -c "echo root:root | chpasswd"
+            # No password set: control C1 (key-only SSH) is applied to this host
+            # by harden_hosts_dc1_dc2.py after deploy, same as dc1-h1.
             labels:
                 graph-icon: server
                 graph-level: 10
