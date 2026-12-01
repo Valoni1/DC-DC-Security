@@ -52,51 +52,68 @@ PLAN_FILE = os.path.join(HERE, "ip_plan_dc1_dc2.yaml")
 DEFAULT_PUBKEY = os.path.join(HERE, "secrets", "lab_operator_key.pub")
 LAB_PREFIX = "clab-DC1-DC2-"
 
+SSHD_CONFIG = "/etc/ssh/sshd_config"
 SSHD_DROPIN = "/etc/ssh/sshd_config.d/10-c1-harden.conf"
-# One keyword per line; sshd takes the first value it sees, and Ubuntu's
-# sshd_config includes the drop-in directory near the top, so these win.
+# Key value pairs to enforce. These are written to BOTH the main sshd_config
+# (authoritatively, in place) and a drop-in. Writing them into the main file
+# matters because some images' sshd_config has no 'Include' for the drop-in
+# directory, and because merely commenting out a directive reverts it to the
+# OpenSSH compiled default (e.g. PasswordAuthentication defaults to 'yes'),
+# which is the opposite of what we want.
 HARDEN_DIRECTIVES = [
-    "PermitRootLogin prohibit-password",
-    "PasswordAuthentication no",
-    "KbdInteractiveAuthentication no",
-    "ChallengeResponseAuthentication no",
-    "PubkeyAuthentication yes",
+    ("PermitRootLogin", "prohibit-password"),
+    ("PasswordAuthentication", "no"),
+    ("KbdInteractiveAuthentication", "no"),
+    ("ChallengeResponseAuthentication", "no"),
+    ("PubkeyAuthentication", "yes"),
 ]
 
 
-def host_script(pubkey):
-    """Build the shell one-liner run inside a host container.
+def host_script():
+    """Build the bash script run inside a host container (via `bash -c`).
 
-    Steps are joined with '&&', so a real failure (e.g. cannot write
-    authorized_keys, or 'sshd -t' rejects the config) stops the chain before
-    'echo C1-OK', which is how the caller tells success from failure. Best-effort
-    steps are wrapped as '( ... || true )' so they never abort the chain but also
-    never mask a prior failure.
+    Runs under `set -e`, so any must-succeed step (writing authorized_keys, the
+    final `sshd -t`) that fails aborts before the closing `echo C1-OK`, which is
+    how the caller tells success from failure. Best-effort steps carry their own
+    `|| true`. The operator key comes in as $PUBKEY from the environment.
     """
-    dropin_body = "\\n".join(HARDEN_DIRECTIVES)
-    steps = [
-        # authorized_keys for the operator (must succeed)
-        "install -d -m 700 -o root -g root /root/.ssh",
-        "printf '%s\\n' \"$PUBKEY\" > /root/.ssh/authorized_keys",
-        "chmod 600 /root/.ssh/authorized_keys",
-        "chown root:root /root/.ssh/authorized_keys",
-        # drop-in that enforces key-only root login (must succeed)
-        "install -d -m 755 /etc/ssh/sshd_config.d",
-        f"printf '%b' '{dropin_body}\\n' > {SSHD_DROPIN}",
-        # neutralise any conflicting directives still active in the main file
-        "( sed -ri 's/^[[:space:]]*#?[[:space:]]*(PasswordAuthentication|PermitRootLogin|"
-        "ChallengeResponseAuthentication|KbdInteractiveAuthentication)[[:space:]].*$/# \\0/' "
-        "/etc/ssh/sshd_config || true )",
-        # no password login at all (best effort)
-        "( passwd -l root >/dev/null 2>&1 || true )",
-        # validate the resulting config: must pass, or the chain aborts here
-        "sshd -t",
-        # reload under whatever init style the image uses (best effort)
-        "( service ssh reload || systemctl reload ssh || /etc/init.d/ssh reload || "
-        "pkill -HUP sshd || true ) >/dev/null 2>&1",
-        "echo C1-OK",
-    ]
-    return " && ".join(steps)
+    dropin_body = "\\n".join(f"{k} {v}" for k, v in HARDEN_DIRECTIVES)
+    pairs = " ".join(f'"{k} {v}"' for k, v in HARDEN_DIRECTIVES)
+    return f"""set -e
+# 1. operator authorized_keys
+install -d -m 700 -o root -g root /root/.ssh
+printf '%s\\n' "$PUBKEY" > /root/.ssh/authorized_keys
+chmod 600 /root/.ssh/authorized_keys
+chown root:root /root/.ssh/authorized_keys
+
+cfg={SSHD_CONFIG}
+# 2. drop-in (used when the main config includes sshd_config.d)
+install -d -m 755 /etc/ssh/sshd_config.d
+printf '%b' '{dropin_body}\\n' > {SSHD_DROPIN}
+# make sure the main config actually loads the drop-in
+grep -qiE '^[[:space:]]*Include[[:space:]]+/etc/ssh/sshd_config\\.d/' "$cfg" \\
+    || sed -i '1i Include /etc/ssh/sshd_config.d/*.conf' "$cfg"
+
+# 3. also set each directive authoritatively in the main config (replace an
+#    existing/commented line, else append) so the result does not depend on the
+#    drop-in being honoured
+for kv in {pairs}; do
+    k=${{kv%% *}}
+    if grep -qiE "^[[:space:]]*#?[[:space:]]*${{k}}([[:space:]]|$)" "$cfg"; then
+        sed -ri "s|^[[:space:]]*#?[[:space:]]*${{k}}[[:space:]].*|${{kv}}|I" "$cfg"
+    else
+        printf '%s\\n' "$kv" >> "$cfg"
+    fi
+done
+
+# 4. remove any password on root so no password login remains (best effort)
+passwd -l root >/dev/null 2>&1 || true
+
+# 5. validate, then reload under whatever init style the image uses
+sshd -t
+( service ssh reload || systemctl reload ssh || /etc/init.d/ssh reload || pkill -HUP sshd || true ) >/dev/null 2>&1
+echo C1-OK
+"""
 
 
 def main():
@@ -126,13 +143,14 @@ def main():
         print(f"No Linux hosts listed under 'hosts:' in {args.plan}.")
         sys.exit(1)
 
-    script = host_script(pubkey)
+    script = host_script()
     done = failed = 0
     for host in linux_hosts:
         container = args.prefix + host["name"]
         print(f"{container}: key-only SSH (operator key {os.path.basename(args.pubkey)})")
         if args.dry_run:
-            print(f"  docker exec -e PUBKEY=... {container} bash -c '{script}'")
+            print(f"  docker exec -e PUBKEY=... {container} bash -c '<script>':")
+            print(script)
             continue
         r = subprocess.run(
             ["docker", "exec", "-e", f"PUBKEY={pubkey}", container, "bash", "-c", script],
