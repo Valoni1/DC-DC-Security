@@ -1,0 +1,33 @@
+===== 0. re-apply C1 hardening =====
+WARN: secrets/lab_operator_key.pub missing; run deploy_lab.sh to generate the operator key.
+
+===== 1. effective sshd settings per host =====
+--- clab-DC1-DC2-dc1-h1 ---
+permitrootlogin yes
+pubkeyauthentication yes
+passwordauthentication yes
+kbdinteractiveauthentication no
+  root password state: root P
+  authorized_keys lines: 0
+sh: 1: cannot open /root/.ssh/authorized_keys: No such file
+--- clab-DC1-DC2-dc2-h1 ---
+permitrootlogin yes
+pubkeyauthentication yes
+passwordauthentication yes
+kbdinteractiveauthentication no
+  root password state: root P
+  authorized_keys lines: sh: 1: cannot open /root/.ssh/authorized_keys: No such file
+0
+
+===== 2. attack path against the exposed host dc1-h1 (198.51.100.2) =====
+--- a) password login as root (must FAIL) ---
+uid=0(root) gid=0(root) groups=0(root)
+  RESULT: LOGGED IN  <-- C1 FAIL: password login still works
+--- b) operator key login as root (must SUCCEED) ---
+Warning: Identity file secrets/lab_operator_key not accessible: No such file or directory.
+Permission denied, please try again.
+Permission denied, please try again.
+root@198.51.100.2: Permission denied (publickey,password).
+  RESULT: denied  <-- check the key was installed (authorized_keys above)
+
+Saved to results/c1_recheck_20261201_161445.txt. Push it: git add results && git commit -m 'C1 recheck' && git push

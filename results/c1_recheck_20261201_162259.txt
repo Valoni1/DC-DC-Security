@@ -1,0 +1,31 @@
+===== 0. re-apply C1 hardening =====
+clab-DC1-DC2-dc1-h1: key-only SSH (operator key lab_operator_key.pub)
+clab-DC1-DC2-dc2-h1: key-only SSH (operator key lab_operator_key.pub)
+
+Hardened: 2   Failed: 0
+
+===== 1. effective sshd settings per host =====
+--- clab-DC1-DC2-dc1-h1 ---
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+  root password state: root L
+  authorized_keys lines: 1
+--- clab-DC1-DC2-dc2-h1 ---
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+  root password state: root L
+  authorized_keys lines: 1
+
+===== 2. attack path against the exposed host dc1-h1 (198.51.100.2) =====
+--- a) password login as root (must FAIL) ---
+root@198.51.100.2: Permission denied (publickey).
+  RESULT: denied  <-- C1 OK: password login refused
+--- b) operator key login as root (must SUCCEED) ---
+uid=0(root) gid=0(root) groups=0(root)
+  RESULT: logged in  <-- operator key works (lab still manageable)
+
+Saved to results/c1_recheck_20261201_162259.txt. Push it: git add results && git commit -m 'C1 recheck' && git push
