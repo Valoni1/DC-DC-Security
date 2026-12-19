@@ -94,6 +94,10 @@ stop() {
     for p in ext leaf; do
         if [ -f "$dir/pcap/${p}.pid" ]; then sudo kill "$(cat "$dir/pcap/${p}.pid")" 2>/dev/null; fi
     done
+    # Robust fallback: stop any tcpdump still writing this run's pcap files
+    # (killing the sudo wrapper PID alone does not always reach tcpdump).
+    sudo pkill -f "tcpdump .*${dir}/pcap/untrusted_segment.pcap" 2>/dev/null || true
+    sudo pkill -f "tcpdump .*${dir}/pcap/dc1_leaf_link.pcap" 2>/dev/null || true
     sleep 1
 
     # Stream 3: host/device ground truth.
