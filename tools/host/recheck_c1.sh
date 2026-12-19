@@ -32,11 +32,15 @@ exec > >(tee "$OUT") 2>&1
 
 echo "===== 0. re-apply C1 hardening ====="
 [ -f ./venv/bin/activate ] && source ./venv/bin/activate
-if [ -f "$KEY.pub" ]; then
-    python3 harden_hosts_dc1_dc2.py --pubkey "$KEY.pub" || echo "WARN: harden step reported a failure"
-else
-    echo "WARN: $KEY.pub missing; run deploy_lab.sh to generate the operator key."
+# Generate the operator keypair if it is missing (secrets/ is git-ignored and
+# normally created by deploy_lab.sh; without it the hosts stay on password auth
+# and the key login below cannot work).
+mkdir -p secrets
+if [ ! -f "$KEY.pub" ]; then
+    echo "operator key missing; generating $KEY"
+    ssh-keygen -t ed25519 -N '' -C lab-operator -f "$KEY" >/dev/null
 fi
+python3 harden_hosts_dc1_dc2.py --pubkey "$KEY.pub" || echo "WARN: harden step reported a failure"
 
 echo
 echo "===== 1. effective sshd settings per host ====="
@@ -57,7 +61,7 @@ echo "===== 2. attack path against the exposed host dc1-h1 ($EXPOSED_IP) ====="
 echo "--- a) password login as root (must FAIL) ---"
 if docker exec "$ATTACKER" sshpass -p root \
         ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no \
-            -o StrictHostKeyChecking=no -o ConnectTimeout=5 \
+            -o NumberOfPasswordPrompts=1 -o StrictHostKeyChecking=no -o ConnectTimeout=5 \
             root@"$EXPOSED_IP" id 2>&1; then
     echo "  RESULT: LOGGED IN  <-- C1 FAIL: password login still works"
 else
@@ -65,7 +69,10 @@ else
 fi
 
 echo "--- b) operator key login as root (must SUCCEED) ---"
-if ssh -i "$KEY" -o StrictHostKeyChecking=no -o ConnectTimeout=5 \
+# BatchMode + publickey-only so the test never waits for a password prompt: it
+# either authenticates with the key or fails cleanly.
+if ssh -i "$KEY" -o PreferredAuthentications=publickey -o BatchMode=yes \
+        -o NumberOfPasswordPrompts=0 -o StrictHostKeyChecking=no -o ConnectTimeout=5 \
         root@"$EXPOSED_IP" id 2>&1; then
     echo "  RESULT: logged in  <-- operator key works (lab still manageable)"
 else
