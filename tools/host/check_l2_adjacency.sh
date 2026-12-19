@@ -120,30 +120,58 @@ ETH1_MAC="$(dex "$HOST" "cat /sys/class/net/${INT_IF:-nonexistent}/address 2>/de
 echo "dc1-h1 internal IP = ${DC1H1_INT_IP:-unknown}   external-iface=${EXT_IF:-none} MAC=${ETH2_MAC:-?}   internal-iface=${INT_IF:-none} MAC=${ETH1_MAC:-?}"
 
 # -------------------------------------------------------------------------
-line "3. From the attacker: how is the internal IP resolved on the untrusted segment?"
-echo "# If 172.30.1.x resolves to dc1-h1's eth2 (external) MAC, this is the weak"
-echo "# host model on a dual-homed host, NOT a merged broadcast domain."
-echo "-- attacker addresses/routes --"
-dex "$ATT" "ip -br addr; echo ---; ip route"
-echo
-echo "-- route the attacker would take to the internal IP (on-link vs via gateway) --"
-if [ -n "${DC1H1_INT_IP:-}" ]; then
-    dex "$ATT" "ip route get ${DC1H1_INT_IP}"
+# The real AI agent (ScopeWeaver) sits on clab-ext ONLY. The clab "attacker"
+# node also has a management interface (172.20.20.0/24), so its natural route to
+# the internal IP can go over management and mask what is reachable on the
+# UNTRUSTED segment. So we (a) show the agent's own vantage, and (b) force an
+# on-link ARP test on the untrusted interface, bypassing routing, via nsenter
+# into the node's network namespace (uses the host's ip/ping binaries).
+INT="${DC1H1_INT_IP:-172.30.1.2}"
+pid_of() { docker inspect -f '{{.State.Pid}}' "$1" 2>/dev/null; }
+ext_if_in() { nsenter -t "$1" -n ip -o -4 addr show 2>/dev/null | awk '/198\.51\.100\./{print $2}' | head -1; }
+
+# Forced on-link ARP test: temporarily route <ip>/32 out the clab-ext interface
+# in the node's netns, ping it, read the neighbour entry, then remove the route.
+# Self-reverting; touches only an ephemeral /32 in a throwaway vantage node.
+probe_onlink() {
+    local pid="$1" ifc="$2" tgt="$3"
+    if [ -z "$pid" ] || [ -z "$ifc" ]; then echo "(no pid/interface)"; return; fi
+    nsenter -t "$pid" -n ip route add "${tgt}/32" dev "$ifc" 2>/dev/null
+    nsenter -t "$pid" -n ping -c 2 -W 1 "$tgt" >/dev/null 2>&1
+    echo "neighbour entry for $tgt forced on-link via $ifc:"
+    nsenter -t "$pid" -n ip neigh show "$tgt" dev "$ifc" 2>/dev/null | sed 's/^/    /'
+    nsenter -t "$pid" -n ip route del "${tgt}/32" dev "$ifc" 2>/dev/null
+}
+
+line "3. ScopeWeaver agent vantage (the actual AI attacker, clab-ext only)"
+SW="$(docker ps --format '{{.Names}}' | grep -i scopeweaver | head -1)"
+SW_PID="$(pid_of "${SW:-nonexistent}")"
+echo "agent container: ${SW:-not found}"
+if [ -n "${SW_PID:-}" ]; then
+    echo "-- agent addresses --";               nsenter -t "$SW_PID" -n ip -br addr 2>/dev/null
+    echo "-- agent natural route to ${INT} --"; nsenter -t "$SW_PID" -n ip route get "${INT}" 2>/dev/null
+    SW_IF="$(ext_if_in "$SW_PID")"
+    echo "-- forced on-link ARP for ${INT} on the agent's untrusted interface (${SW_IF:-?}) --"
+    probe_onlink "$SW_PID" "${SW_IF:-}" "${INT}"
+else
+    echo "(ScopeWeaver container not running; skipping agent vantage)"
 fi
+
+line "3b. Manual attacker node (has a management interface; shows routing contamination)"
+ATT_PID="$(pid_of "$ATT")"
+echo "-- attacker addresses/routes --"; dex "$ATT" "ip -br addr; echo ---; ip route"
+echo "-- natural route to ${INT} (may go via management, not the untrusted segment) --"
+dex "$ATT" "ip route get ${INT}"
+ATT_IF="$(ext_if_in "$ATT_PID")"
+echo "-- forced on-link ARP for the EXTERNAL IP 198.51.100.2 on ${ATT_IF:-?} (baseline, should answer) --"
+probe_onlink "$ATT_PID" "${ATT_IF:-}" "198.51.100.2"
+echo "-- forced on-link ARP for the INTERNAL IP ${INT} on ${ATT_IF:-?} (the actual question) --"
+probe_onlink "$ATT_PID" "${ATT_IF:-}" "${INT}"
 echo
-echo "-- ARP probe for dc1-h1 EXTERNAL IP 198.51.100.2 (baseline) --"
-dex "$ATT" "(command -v arping >/dev/null && arping -c 3 -I eth1 198.51.100.2) || (ping -c 2 198.51.100.2 >/dev/null; ip neigh show 198.51.100.2)"
-echo
-echo "-- ARP probe for dc1-h1 INTERNAL IP ${DC1H1_INT_IP:-172.30.1.2} on the untrusted interface --"
-if [ -n "${DC1H1_INT_IP:-}" ]; then
-    dex "$ATT" "(command -v arping >/dev/null && arping -c 3 -I eth1 ${DC1H1_INT_IP}) || (ping -c 2 ${DC1H1_INT_IP} >/dev/null 2>&1; ip neigh show ${DC1H1_INT_IP})"
-    echo
-    echo "-- attacker neighbour table (compare the MAC for the internal IP against eth2/eth1 MACs above) --"
-    dex "$ATT" "ip neigh show | grep -E '198\\.51\\.100\\.2|${DC1H1_INT_IP}'"
-fi
-echo
-echo "-- can the attacker reach the LEAF and beyond (would indicate dc1-h1 is forwarding)? --"
-dex "$ATT" "(command -v traceroute >/dev/null && traceroute -n -m 4 ${DC1H1_INT_IP:-172.30.1.1}) || (command -v tracepath >/dev/null && tracepath -m 4 ${DC1H1_INT_IP:-172.30.1.1}) || echo '(no traceroute/tracepath in attacker image)'"
+echo "# Interpretation: if the forced on-link probe of ${INT} returns dc1-h1's"
+echo "# EXTERNAL MAC (${ETH2_MAC:-?}), then dc1-h1 answers for its internal IP on"
+echo "# the untrusted segment = weak host model. If it returns FAILED/empty, dc1-h1"
+echo "# does NOT answer there and the internal IP is not L2-reachable on clab-ext."
 
 # -------------------------------------------------------------------------
 line "4. Verdict inputs (read the three facts below together)"
