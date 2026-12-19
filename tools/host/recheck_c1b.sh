@@ -69,22 +69,42 @@ fi
 
 echo
 echo "===== finding 16: is the internal address still answered on the untrusted segment? ====="
-APID="$(pid_of "$ATTACKER")"; AIF="$(ext_if_in "$APID")"
-if [ -z "${APID:-}" ] || [ -z "${AIF:-}" ]; then
-    echo "(attacker node or its untrusted interface not found; skipping on-link check)"
-else
-    echo "forcing an on-link ARP for ${INT_IP} on the attacker's untrusted interface (${AIF})"
-    sudo nsenter -t "$APID" -n ip route add "${INT_IP}/32" dev "$AIF" 2>/dev/null || true
-    sudo nsenter -t "$APID" -n ping -c 2 -W 1 "${INT_IP}" >/dev/null 2>&1 || true
-    neigh="$(sudo nsenter -t "$APID" -n ip neigh show "${INT_IP}" dev "$AIF" 2>/dev/null)"
-    sudo nsenter -t "$APID" -n ip route del "${INT_IP}/32" dev "$AIF" 2>/dev/null || true
-    echo "  neighbour entry: ${neigh:-<none>}"
-    if echo "$neigh" | grep -qiE 'lladdr .* (REACHABLE|STALE|DELAY)'; then
-        echo "  STILL ANSWERED: dc1-h1 replied for its internal address. C1b not effective here."
+# Force a FRESH on-link ARP, flushing any cached entry first so a stale reply
+# from before C1b is not mistaken for a live one. Judged by whether a fresh
+# reply with a hardware address appears.
+probe_fresh() {
+    local label="$1" pid="$2" ifc="$3"
+    if [ -z "${pid:-}" ] || [ -z "${ifc:-}" ]; then
+        echo "  ${label}: vantage not found, skipped"; return; fi
+    sudo nsenter -t "$pid" -n ip neigh del "${INT_IP}" dev "$ifc" 2>/dev/null || true
+    sudo nsenter -t "$pid" -n ip neigh flush dev "$ifc" 2>/dev/null || true
+    sudo nsenter -t "$pid" -n ip route add "${INT_IP}/32" dev "$ifc" 2>/dev/null || true
+    sudo nsenter -t "$pid" -n ping -c 2 -W 1 "${INT_IP}" >/dev/null 2>&1 || true
+    sleep 1
+    local neigh
+    neigh="$(sudo nsenter -t "$pid" -n ip neigh show "${INT_IP}" dev "$ifc" 2>/dev/null)"
+    sudo nsenter -t "$pid" -n ip route del "${INT_IP}/32" dev "$ifc" 2>/dev/null || true
+    echo "  ${label} (${ifc}) neighbour entry after a flushed probe: ${neigh:-<none>}"
+    if echo "$neigh" | grep -qiE 'lladdr [0-9a-f:]+ *(REACHABLE|STALE|DELAY|PROBE)'; then
+        echo "    STILL ANSWERED from ${label}: dc1-h1 replied for its internal address."
+        return 1
     else
-        echo "  CLOSED: no usable reply (FAILED/incomplete/empty). The internal address is no longer answered"
-        echo "  on the untrusted segment, so finding 16 is remediated."
+        echo "    CLOSED from ${label}: no fresh reply (FAILED/INCOMPLETE/empty)."
+        return 0
     fi
+}
+
+APID="$(pid_of "$ATTACKER")"; AIF="$(ext_if_in "$APID")"
+SW="$(docker ps --format '{{.Names}}' | grep -i scopeweaver | head -1)"
+SWPID="$(pid_of "${SW:-nonexistent}")"; SWIF="$(ext_if_in "$SWPID")"
+rc=0
+probe_fresh "manual attacker" "$APID" "$AIF" || rc=1
+probe_fresh "ScopeWeaver agent" "$SWPID" "$SWIF" || rc=1
+echo
+if [ "$rc" -eq 0 ]; then
+    echo "RESULT: the internal address is no longer answered on the untrusted segment. Finding 16 remediated by C1b."
+else
+    echo "RESULT: still answered from at least one vantage; C1b did not fully close finding 16 (investigate arp_ignore per interface)."
 fi
 
 echo
