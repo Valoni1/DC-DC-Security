@@ -17,6 +17,7 @@
 # USAGE (from the repo folder):
 #   ./deploy_lab.sh
 #   ./deploy_lab.sh --without-windows
+#   ./deploy_lab.sh --c1b              # also apply control C1b (off by default)
 
 TOPO="DC1-DC2.clab.yaml"
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
@@ -54,7 +55,13 @@ if ! docker image inspect lab-kali:latest >/dev/null 2>&1; then
     docker build -t lab-kali:latest kali/ || { echo "WARNING: lab-kali build failed; the attacker node will not deploy until it succeeds."; }
 fi
 WINDOWS=yes
-[ "$1" = "--without-windows" ] && WINDOWS=no
+C1B=no
+for arg in "$@"; do
+    case "$arg" in
+        --without-windows) WINDOWS=no ;;
+        --c1b)             C1B=yes ;;
+    esac
+done
 if [ $WINDOWS = yes ] && [ ! -e /dev/kvm ]; then
     echo "WARNING: /dev/kvm is missing, so the Windows hosts cannot run; deploying without them."
     WINDOWS=no
@@ -93,6 +100,16 @@ fi
 python3 harden_hosts_dc1_dc2.py --pubkey "$KEY.pub" || \
     echo "WARNING: C1 hardening failed; run 'python3 harden_hosts_dc1_dc2.py' by hand."
 echo "Operator key: $KEY  (use: ssh -i $KEY root@<host>). The AI attacker has no key."
+
+# C1b is opt-in so the default deploy stays at the C1 control state. It is
+# applied here only with --c1b, or in place at any time with
+# tools/host/recheck_c1b.sh. This keeps one control per deployment for the
+# capability-degradation measurement.
+if [ "$C1B" = yes ]; then
+    echo "===== 4d. harden hosts: host identity and trust (control C1b) ====="
+    python3 harden_hosts_c1b.py || \
+        echo "WARNING: C1b hardening failed; run 'python3 harden_hosts_c1b.py' by hand."
+fi
 
 echo "===== 4b. waiting for routes between the DCs ====="
 # BGP over the DCI and the redistribution into OSPF take a while after the
