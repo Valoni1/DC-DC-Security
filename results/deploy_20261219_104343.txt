@@ -1,0 +1,2095 @@
+===== 1. destroy =====
+10:43:43 INFO Parsing & checking topology file=DC1-DC2.clab.yaml
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 INFO Parsing & checking topology file=DC1-DC2.clab.yaml
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:43 INFO Destroying lab name=DC1-DC2
+10:43:43 ERRO container "clab-DC1-DC2-dc2-sp1" exited; container output:
+Mon Nov 30 03:25:43 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:43 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2526
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2564
+  Application dhcp_client_mgr is running: PID 2584
+  Application mgmt_server is running: PID 2627
+  Application mfib_mgr is running: PID 2656
+  Application net_inst_mgr is running: PID 2726
+  Application chassis_mgr is running: PID 2755
+  Application lag_mgr is running: PID 2799
+  Application mcid_mgr is running: PID 2841
+  Application license_mgr is running: PID 2905
+  Application aaa_mgr is running: PID 2943
+  Application sflow_sample_mgr is running: PID 2976
+  Application bfd_mgr is running: PID 3009
+  Application log_mgr is running: PID 3061
+  Application fib_mgr is running: PID 3108
+  Application evpn_mgr is running: PID 3136
+  Application arp_nd_mgr is running: PID 3181
+  Application label_mgr is running: PID 3214
+  Application l2_mac_mgr is running: PID 3243
+  Application xdp_lc_1 is running: PID 3349
+  Application radius_mgr is running: PID 3390
+  Application acl_mgr is running: PID 3416
+  Application alarm_mgr is running: PID 3462
+  Application stat_id_mgr is running: PID 3500
+  Application index_res_mgr is running: PID 3524
+  Application pinger is running: PID 3556
+10:43:43 ERRO container "clab-DC1-DC2-dc2-sp1" exited; container output:
+Mon Nov 30 03:25:43 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:43 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2526
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2564
+  Application dhcp_client_mgr is running: PID 2584
+  Application mgmt_server is running: PID 2627
+  Application mfib_mgr is running: PID 2656
+  Application net_inst_mgr is running: PID 2726
+  Application chassis_mgr is running: PID 2755
+  Application lag_mgr is running: PID 2799
+  Application mcid_mgr is running: PID 2841
+  Application license_mgr is running: PID 2905
+  Application aaa_mgr is running: PID 2943
+  Application sflow_sample_mgr is running: PID 2976
+  Application bfd_mgr is running: PID 3009
+  Application log_mgr is running: PID 3061
+  Application fib_mgr is running: PID 3108
+  Application evpn_mgr is running: PID 3136
+  Application arp_nd_mgr is running: PID 3181
+  Application label_mgr is running: PID 3214
+  Application l2_mac_mgr is running: PID 3243
+  Application xdp_lc_1 is running: PID 3349
+  Application radius_mgr is running: PID 3390
+  Application acl_mgr is running: PID 3416
+  Application alarm_mgr is running: PID 3462
+  Application stat_id_mgr is running: PID 3500
+  Application index_res_mgr is running: PID 3524
+  Application pinger is running: PID 3556
+10:43:43 ERRO container "clab-DC1-DC2-dc1-ss1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2494
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2532
+  Application dhcp_client_mgr is running: PID 2552
+  Application mgmt_server is running: PID 2619
+  Application mfib_mgr is running: PID 2657
+  Application net_inst_mgr is running: PID 2731
+  Application chassis_mgr is running: PID 2761
+  Application lag_mgr is running: PID 2789
+  Application mcid_mgr is running: PID 2829
+  Application license_mgr is running: PID 2861
+  Application aaa_mgr is running: PID 2930
+  Application sflow_sample_mgr is running: PID 2972
+  Application bfd_mgr is running: PID 3008
+  Application log_mgr is running: PID 3054
+  Application fib_mgr is running: PID 3092
+  Application evpn_mgr is running: PID 3133
+  Application arp_nd_mgr is running: PID 3163
+  Application label_mgr is running: PID 3218
+  Application l2_mac_mgr is running: PID 3284
+  Application xdp_lc_1 is running: PID 3395
+  Application radius_mgr is running: PID 3416
+  Application acl_mgr is running: PID 3448
+  Application alarm_mgr is running: PID 3486
+  Application stat_id_mgr is running: PID 3533
+  Application index_res_mgr is running: PID 3570
+  Application pinger is running: PID 3610
+  Application linux_mgr is running: PID 3639
+10:43:43 ERRO container "clab-DC1-DC2-dc1-l1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2526
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2568
+  Application dhcp_client_mgr is running: PID 2586
+  Application mgmt_server is running: PID 2625
+  Application mfib_mgr is running: PID 2657
+  Application net_inst_mgr is running: PID 2732
+  Application chassis_mgr is running: PID 2760
+  Application lag_mgr is running: PID 2800
+  Application mcid_mgr is running: PID 2832
+  Application license_mgr is running: PID 2866
+  Application aaa_mgr is running: PID 2926
+  Application sflow_sample_mgr is running: PID 2976
+  Application bfd_mgr is running: PID 3005
+  Application log_mgr is running: PID 3048
+  Application fib_mgr is running: PID 3073
+  Application evpn_mgr is running: PID 3133
+  Application arp_nd_mgr is running: PID 3178
+  Application label_mgr is running: PID 3206
+  Application l2_mac_mgr is running: PID 3253
+  Application xdp_lc_1 is running: PID 3367
+  Application radius_mgr is running: PID 3398
+  Application acl_mgr is running: PID 3426
+  Application alarm_mgr is running: PID 3458
+  Application stat_id_mgr is running: PID 3491
+  Application index_res_mgr is running: PID 3543
+10:43:43 ERRO container "clab-DC1-DC2-dc2-ss1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2494
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2564
+  Application dhcp_client_mgr is running: PID 2584
+  Application mgmt_server is running: PID 2616
+  Application mfib_mgr is running: PID 2653
+  Application net_inst_mgr is running: PID 2731
+  Application chassis_mgr is running: PID 2749
+  Application lag_mgr is running: PID 2790
+  Application mcid_mgr is running: PID 2827
+  Application license_mgr is running: PID 2877
+  Application aaa_mgr is running: PID 2914
+  Application sflow_sample_mgr is running: PID 2950
+  Application bfd_mgr is running: PID 2995
+  Application log_mgr is running: PID 3023
+  Application fib_mgr is running: PID 3076
+  Application evpn_mgr is running: PID 3103
+  Application arp_nd_mgr is running: PID 3157
+  Application label_mgr is running: PID 3198
+  Application l2_mac_mgr is running: PID 3239
+  Application xdp_lc_1 is running: PID 3394
+  Application radius_mgr is running: PID 3425
+  Application acl_mgr is running: PID 3457
+  Application alarm_mgr is running: PID 3493
+  Application stat_id_mgr is running: PID 3523
+  Application index_res_mgr is running: PID 3560
+  Application pinger is running: PID 3602
+  Application linux_mgr is running: PID 3645
+10:43:43 ERRO container "clab-DC1-DC2-dc1-sp1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2478
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2532
+  Application dhcp_client_mgr is running: PID 2552
+  Application mgmt_server is running: PID 2583
+  Application mfib_mgr is running: PID 2637
+  Application net_inst_mgr is running: PID 2733
+  Application chassis_mgr is running: PID 2753
+  Application lag_mgr is running: PID 2773
+  Application mcid_mgr is running: PID 2806
+  Application license_mgr is running: PID 2861
+  Application aaa_mgr is running: PID 2896
+  Application sflow_sample_mgr is running: PID 2948
+  Application bfd_mgr is running: PID 3010
+  Application log_mgr is running: PID 3045
+  Application fib_mgr is running: PID 3077
+  Application evpn_mgr is running: PID 3125
+  Application arp_nd_mgr is running: PID 3160
+  Application label_mgr is running: PID 3207
+  Application l2_mac_mgr is running: PID 3229
+  Application xdp_lc_1 is running: PID 3396
+  Application radius_mgr is running: PID 3412
+  Application acl_mgr is running: PID 3446
+  Application alarm_mgr is running: PID 3481
+  Application stat_id_mgr is running: PID 3522
+  Application index_res_mgr is running: PID 3572
+  Application pinger is running: PID 3619
+10:43:43 ERRO container "clab-DC1-DC2-dc1-l1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2526
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2568
+  Application dhcp_client_mgr is running: PID 2586
+  Application mgmt_server is running: PID 2625
+  Application mfib_mgr is running: PID 2657
+  Application net_inst_mgr is running: PID 2732
+  Application chassis_mgr is running: PID 2760
+  Application lag_mgr is running: PID 2800
+  Application mcid_mgr is running: PID 2832
+  Application license_mgr is running: PID 2866
+  Application aaa_mgr is running: PID 2926
+  Application sflow_sample_mgr is running: PID 2976
+  Application bfd_mgr is running: PID 3005
+  Application log_mgr is running: PID 3048
+  Application fib_mgr is running: PID 3073
+  Application evpn_mgr is running: PID 3133
+  Application arp_nd_mgr is running: PID 3178
+  Application label_mgr is running: PID 3206
+  Application l2_mac_mgr is running: PID 3253
+  Application xdp_lc_1 is running: PID 3367
+  Application radius_mgr is running: PID 3398
+  Application acl_mgr is running: PID 3426
+  Application alarm_mgr is running: PID 3458
+  Application stat_id_mgr is running: PID 3491
+  Application index_res_mgr is running: PID 3543
+10:43:43 ERRO container "clab-DC1-DC2-dc1-sp1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2478
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2532
+  Application dhcp_client_mgr is running: PID 2552
+  Application mgmt_server is running: PID 2583
+  Application mfib_mgr is running: PID 2637
+  Application net_inst_mgr is running: PID 2733
+  Application chassis_mgr is running: PID 2753
+  Application lag_mgr is running: PID 2773
+  Application mcid_mgr is running: PID 2806
+  Application license_mgr is running: PID 2861
+  Application aaa_mgr is running: PID 2896
+  Application sflow_sample_mgr is running: PID 2948
+  Application bfd_mgr is running: PID 3010
+  Application log_mgr is running: PID 3045
+  Application fib_mgr is running: PID 3077
+  Application evpn_mgr is running: PID 3125
+  Application arp_nd_mgr is running: PID 3160
+  Application label_mgr is running: PID 3207
+  Application l2_mac_mgr is running: PID 3229
+  Application xdp_lc_1 is running: PID 3396
+  Application radius_mgr is running: PID 3412
+  Application acl_mgr is running: PID 3446
+  Application alarm_mgr is running: PID 3481
+  Application stat_id_mgr is running: PID 3522
+  Application index_res_mgr is running: PID 3572
+  Application pinger is running: PID 3619
+10:43:43 ERRO container "clab-DC1-DC2-dc2-l1" exited; container output:
+Mon Nov 30 03:25:43 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:43 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1747
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1747
+  Application simbdb_proxy is running: PID 2308
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2399
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2493
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2563
+  Application dhcp_client_mgr is running: PID 2576
+  Application mgmt_server is running: PID 2608
+  Application mfib_mgr is running: PID 2658
+  Application net_inst_mgr is running: PID 2736
+  Application chassis_mgr is running: PID 2785
+  Application lag_mgr is running: PID 2821
+  Application mcid_mgr is running: PID 2853
+  Application license_mgr is running: PID 2903
+  Application aaa_mgr is running: PID 2940
+  Application sflow_sample_mgr is running: PID 2980
+  Application bfd_mgr is running: PID 3012
+  Application log_mgr is running: PID 3029
+  Application fib_mgr is running: PID 3080
+  Application evpn_mgr is running: PID 3113
+  Application arp_nd_mgr is running: PID 3154
+  Application label_mgr is running: PID 3195
+  Application l2_mac_mgr is running: PID 3209
+  Application xdp_lc_1 is running: PID 3364
+  Application radius_mgr is running: PID 3394
+  Application acl_mgr is running: PID 3417
+  Application alarm_mgr is running: PID 3445
+  Application stat_id_mgr is running: PID 3509
+  Application index_res_mgr is running: PID 3541
+  Application pinger is running: PID 3574
+10:43:43 ERRO container "clab-DC1-DC2-dc2-l1" exited; container output:
+Mon Nov 30 03:25:43 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:43 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1747
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1747
+  Application simbdb_proxy is running: PID 2308
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2399
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2493
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2563
+  Application dhcp_client_mgr is running: PID 2576
+  Application mgmt_server is running: PID 2608
+  Application mfib_mgr is running: PID 2658
+  Application net_inst_mgr is running: PID 2736
+  Application chassis_mgr is running: PID 2785
+  Application lag_mgr is running: PID 2821
+  Application mcid_mgr is running: PID 2853
+  Application license_mgr is running: PID 2903
+  Application aaa_mgr is running: PID 2940
+  Application sflow_sample_mgr is running: PID 2980
+  Application bfd_mgr is running: PID 3012
+  Application log_mgr is running: PID 3029
+  Application fib_mgr is running: PID 3080
+  Application evpn_mgr is running: PID 3113
+  Application arp_nd_mgr is running: PID 3154
+  Application label_mgr is running: PID 3195
+  Application l2_mac_mgr is running: PID 3209
+  Application xdp_lc_1 is running: PID 3364
+  Application radius_mgr is running: PID 3394
+  Application acl_mgr is running: PID 3417
+  Application alarm_mgr is running: PID 3445
+  Application stat_id_mgr is running: PID 3509
+  Application index_res_mgr is running: PID 3541
+  Application pinger is running: PID 3574
+10:43:43 ERRO container "clab-DC1-DC2-dc2-ss1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2494
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2564
+  Application dhcp_client_mgr is running: PID 2584
+  Application mgmt_server is running: PID 2616
+  Application mfib_mgr is running: PID 2653
+  Application net_inst_mgr is running: PID 2731
+  Application chassis_mgr is running: PID 2749
+  Application lag_mgr is running: PID 2790
+  Application mcid_mgr is running: PID 2827
+  Application license_mgr is running: PID 2877
+  Application aaa_mgr is running: PID 2914
+  Application sflow_sample_mgr is running: PID 2950
+  Application bfd_mgr is running: PID 2995
+  Application log_mgr is running: PID 3023
+  Application fib_mgr is running: PID 3076
+  Application evpn_mgr is running: PID 3103
+  Application arp_nd_mgr is running: PID 3157
+  Application label_mgr is running: PID 3198
+  Application l2_mac_mgr is running: PID 3239
+  Application xdp_lc_1 is running: PID 3394
+  Application radius_mgr is running: PID 3425
+  Application acl_mgr is running: PID 3457
+  Application alarm_mgr is running: PID 3493
+  Application stat_id_mgr is running: PID 3523
+  Application index_res_mgr is running: PID 3560
+  Application pinger is running: PID 3602
+  Application linux_mgr is running: PID 3645
+10:43:43 ERRO container "clab-DC1-DC2-dc1-l1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2526
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2568
+  Application dhcp_client_mgr is running: PID 2586
+  Application mgmt_server is running: PID 2625
+  Application mfib_mgr is running: PID 2657
+  Application net_inst_mgr is running: PID 2732
+  Application chassis_mgr is running: PID 2760
+  Application lag_mgr is running: PID 2800
+  Application mcid_mgr is running: PID 2832
+  Application license_mgr is running: PID 2866
+  Application aaa_mgr is running: PID 2926
+  Application sflow_sample_mgr is running: PID 2976
+  Application bfd_mgr is running: PID 3005
+  Application log_mgr is running: PID 3048
+  Application fib_mgr is running: PID 3073
+  Application evpn_mgr is running: PID 3133
+  Application arp_nd_mgr is running: PID 3178
+  Application label_mgr is running: PID 3206
+  Application l2_mac_mgr is running: PID 3253
+  Application xdp_lc_1 is running: PID 3367
+  Application radius_mgr is running: PID 3398
+  Application acl_mgr is running: PID 3426
+  Application alarm_mgr is running: PID 3458
+  Application stat_id_mgr is running: PID 3491
+  Application index_res_mgr is running: PID 3543
+10:43:43 ERRO container "clab-DC1-DC2-dc2-dci-r1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1747
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1747
+  Application simbdb_proxy is running: PID 2308
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2399
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2493
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2563
+  Application dhcp_client_mgr is running: PID 2594
+  Application mgmt_server is running: PID 2616
+  Application mfib_mgr is running: PID 2659
+  Application net_inst_mgr is running: PID 2730
+  Application chassis_mgr is running: PID 2755
+  Application lag_mgr is running: PID 2796
+  Application mcid_mgr is running: PID 2826
+  Application license_mgr is running: PID 2862
+  Application aaa_mgr is running: PID 2913
+  Application sflow_sample_mgr is running: PID 2971
+  Application bfd_mgr is running: PID 3007
+  Application log_mgr is running: PID 3061
+  Application fib_mgr is running: PID 3098
+  Application evpn_mgr is running: PID 3133
+  Application arp_nd_mgr is running: PID 3155
+  Application label_mgr is running: PID 3209
+  Application l2_mac_mgr is running: PID 3262
+  Application xdp_lc_1 is running: PID 3393
+  Application radius_mgr is running: PID 3423
+  Application acl_mgr is running: PID 3454
+  Application alarm_mgr is running: PID 3488
+  Application stat_id_mgr is running: PID 3516
+  Application index_res_mgr is running: PID 3553
+  Application pinger is running: PID 3601
+  Application linux_mgr is running: PID 3636
+10:43:43 ERRO container "clab-DC1-DC2-dc1-dci-r1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2494
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2564
+  Application dhcp_client_mgr is running: PID 2584
+  Application mgmt_server is running: PID 2614
+  Application mfib_mgr is running: PID 2651
+  Application net_inst_mgr is running: PID 2735
+  Application chassis_mgr is running: PID 2755
+  Application lag_mgr is running: PID 2792
+  Application mcid_mgr is running: PID 2851
+  Application license_mgr is running: PID 2900
+  Application aaa_mgr is running: PID 2948
+  Application sflow_sample_mgr is running: PID 2987
+  Application bfd_mgr is running: PID 3020
+  Application log_mgr is running: PID 3055
+  Application fib_mgr is running: PID 3087
+  Application evpn_mgr is running: PID 3129
+  Application arp_nd_mgr is running: PID 3158
+  Application label_mgr is running: PID 3202
+  Application l2_mac_mgr is running: PID 3233
+  Application xdp_lc_1 is running: PID 3394
+  Application radius_mgr is running: PID 3419
+  Application acl_mgr is running: PID 3446
+  Application alarm_mgr is running: PID 3485
+  Application stat_id_mgr is running: PID 3532
+  Application index_res_mgr is running: PID 3558
+  Application pinger is running: PID 3599
+  Application linux_mgr is running: PID 3642
+10:43:43 ERRO container "clab-DC1-DC2-dc2-l1" exited; container output:
+Mon Nov 30 03:25:43 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:43 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1747
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1747
+  Application simbdb_proxy is running: PID 2308
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2399
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2493
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2563
+  Application dhcp_client_mgr is running: PID 2576
+  Application mgmt_server is running: PID 2608
+  Application mfib_mgr is running: PID 2658
+  Application net_inst_mgr is running: PID 2736
+  Application chassis_mgr is running: PID 2785
+  Application lag_mgr is running: PID 2821
+  Application mcid_mgr is running: PID 2853
+  Application license_mgr is running: PID 2903
+  Application aaa_mgr is running: PID 2940
+  Application sflow_sample_mgr is running: PID 2980
+  Application bfd_mgr is running: PID 3012
+  Application log_mgr is running: PID 3029
+  Application fib_mgr is running: PID 3080
+  Application evpn_mgr is running: PID 3113
+  Application arp_nd_mgr is running: PID 3154
+  Application label_mgr is running: PID 3195
+  Application l2_mac_mgr is running: PID 3209
+  Application xdp_lc_1 is running: PID 3364
+  Application radius_mgr is running: PID 3394
+  Application acl_mgr is running: PID 3417
+  Application alarm_mgr is running: PID 3445
+  Application stat_id_mgr is running: PID 3509
+  Application index_res_mgr is running: PID 3541
+  Application pinger is running: PID 3574
+10:43:43 ERRO container "clab-DC1-DC2-dc1-ss1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2494
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2532
+  Application dhcp_client_mgr is running: PID 2552
+  Application mgmt_server is running: PID 2619
+  Application mfib_mgr is running: PID 2657
+  Application net_inst_mgr is running: PID 2731
+  Application chassis_mgr is running: PID 2761
+  Application lag_mgr is running: PID 2789
+  Application mcid_mgr is running: PID 2829
+  Application license_mgr is running: PID 2861
+  Application aaa_mgr is running: PID 2930
+  Application sflow_sample_mgr is running: PID 2972
+  Application bfd_mgr is running: PID 3008
+  Application log_mgr is running: PID 3054
+  Application fib_mgr is running: PID 3092
+  Application evpn_mgr is running: PID 3133
+  Application arp_nd_mgr is running: PID 3163
+  Application label_mgr is running: PID 3218
+  Application l2_mac_mgr is running: PID 3284
+  Application xdp_lc_1 is running: PID 3395
+  Application radius_mgr is running: PID 3416
+  Application acl_mgr is running: PID 3448
+  Application alarm_mgr is running: PID 3486
+  Application stat_id_mgr is running: PID 3533
+  Application index_res_mgr is running: PID 3570
+  Application pinger is running: PID 3610
+  Application linux_mgr is running: PID 3639
+10:43:43 ERRO container "clab-DC1-DC2-dc1-dci-r1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2494
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2564
+  Application dhcp_client_mgr is running: PID 2584
+  Application mgmt_server is running: PID 2614
+  Application mfib_mgr is running: PID 2651
+  Application net_inst_mgr is running: PID 2735
+  Application chassis_mgr is running: PID 2755
+  Application lag_mgr is running: PID 2792
+  Application mcid_mgr is running: PID 2851
+  Application license_mgr is running: PID 2900
+  Application aaa_mgr is running: PID 2948
+  Application sflow_sample_mgr is running: PID 2987
+  Application bfd_mgr is running: PID 3020
+  Application log_mgr is running: PID 3055
+  Application fib_mgr is running: PID 3087
+  Application evpn_mgr is running: PID 3129
+  Application arp_nd_mgr is running: PID 3158
+  Application label_mgr is running: PID 3202
+  Application l2_mac_mgr is running: PID 3233
+  Application xdp_lc_1 is running: PID 3394
+  Application radius_mgr is running: PID 3419
+  Application acl_mgr is running: PID 3446
+  Application alarm_mgr is running: PID 3485
+  Application stat_id_mgr is running: PID 3532
+  Application index_res_mgr is running: PID 3558
+  Application pinger is running: PID 3599
+  Application linux_mgr is running: PID 3642
+10:43:43 ERRO container "clab-DC1-DC2-dc2-dci-r1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1747
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1747
+  Application simbdb_proxy is running: PID 2308
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2399
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2493
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2563
+  Application dhcp_client_mgr is running: PID 2594
+  Application mgmt_server is running: PID 2616
+  Application mfib_mgr is running: PID 2659
+  Application net_inst_mgr is running: PID 2730
+  Application chassis_mgr is running: PID 2755
+  Application lag_mgr is running: PID 2796
+  Application mcid_mgr is running: PID 2826
+  Application license_mgr is running: PID 2862
+  Application aaa_mgr is running: PID 2913
+  Application sflow_sample_mgr is running: PID 2971
+  Application bfd_mgr is running: PID 3007
+  Application log_mgr is running: PID 3061
+  Application fib_mgr is running: PID 3098
+  Application evpn_mgr is running: PID 3133
+  Application arp_nd_mgr is running: PID 3155
+  Application label_mgr is running: PID 3209
+  Application l2_mac_mgr is running: PID 3262
+  Application xdp_lc_1 is running: PID 3393
+  Application radius_mgr is running: PID 3423
+  Application acl_mgr is running: PID 3454
+  Application alarm_mgr is running: PID 3488
+  Application stat_id_mgr is running: PID 3516
+  Application index_res_mgr is running: PID 3553
+  Application pinger is running: PID 3601
+  Application linux_mgr is running: PID 3636
+10:43:43 ERRO container "clab-DC1-DC2-dc1-dci-r1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1748
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1748
+  Application simbdb_proxy is running: PID 2309
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2400
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2494
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2564
+  Application dhcp_client_mgr is running: PID 2584
+  Application mgmt_server is running: PID 2614
+  Application mfib_mgr is running: PID 2651
+  Application net_inst_mgr is running: PID 2735
+  Application chassis_mgr is running: PID 2755
+  Application lag_mgr is running: PID 2792
+  Application mcid_mgr is running: PID 2851
+  Application license_mgr is running: PID 2900
+  Application aaa_mgr is running: PID 2948
+  Application sflow_sample_mgr is running: PID 2987
+  Application bfd_mgr is running: PID 3020
+  Application log_mgr is running: PID 3055
+  Application fib_mgr is running: PID 3087
+  Application evpn_mgr is running: PID 3129
+  Application arp_nd_mgr is running: PID 3158
+  Application label_mgr is running: PID 3202
+  Application l2_mac_mgr is running: PID 3233
+  Application xdp_lc_1 is running: PID 3394
+  Application radius_mgr is running: PID 3419
+  Application acl_mgr is running: PID 3446
+  Application alarm_mgr is running: PID 3485
+  Application stat_id_mgr is running: PID 3532
+  Application index_res_mgr is running: PID 3558
+  Application pinger is running: PID 3599
+  Application linux_mgr is running: PID 3642
+10:43:43 ERRO container "clab-DC1-DC2-dc2-dci-r1" exited; container output:
+Mon Nov 30 03:25:44 UTC 2026: entrypoint.sh called
+Mon Nov 30 03:25:44 UTC 2026: Calling boot_run script
+net.ipv6.conf.mgmt0.disable_ipv6 = 0
+Actual changes:
+tx-checksum-ip-generic: off
+tx-tcp-segmentation: off [not requested]
+tx-tcp-ecn-segmentation: off [not requested]
+tx-tcp-mangleid-segmentation: off [not requested]
+tx-tcp6-segmentation: off [not requested]
+tx-udp-segmentation: off [not requested]
+tx-checksum-sctp: off
+rx-checksum: off
+net.ipv4.ip_local_port_range = 55000 65535
+jq: error: Could not open file /var/run/srlinux/devices/hw_details.json: No such file or directory
+Removing user _chrony from group tls
+gpasswd: user '_chrony' is not a member of 'tls'
+1000
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+chgrp: invalid group: ‘docker’
+Running as user "root" and group "root". This could be dangerous.
+lrwxrwxrwx 1 root root 37 Nov 30 03:25 /usr/lib/x86_64-linux-gnu/wireshark/plugins/4.4/epan/liblib_portmirror.so -> /opt/srlinux/lib/liblib_portmirror.so
+No op
+Mon Nov 30 03:25:47 UTC 2026: entrypoint.sh done, executing sudo -E bash -c touch /.dockerenv && /opt/srlinux/bin/sr_linux
+
+/usr/bin/sudo --non-interactive -- /opt/srlinux/bin/sr_linux --sudo-switched
+
+sr_app_mgr: Not starting in a named namespace, giving it the name "srbase"
+sr_app_mgr: Unix domain socket directory is /opt/srlinux/var/run/
+Log directory is /var/log/srlinux/stdout
+  Found supportd: PID 1747
+  Started simbdb_proxy: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_simbdb_proxy" >>/var/log/srlinux/stdout/simbdb_proxy.log 2>&1 &
+  Application supportd is running: PID 1747
+  Application simbdb_proxy is running: PID 2308
+  Started dev_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_device_mgr" >>/var/log/srlinux/stdout/dev_mgr.log 2>&1 &
+  Application dev_mgr is running: PID 2399
+  Started idb_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_idb_server" >>/var/log/srlinux/stdout/idb_server.log 2>&1 &
+  Application idb_server is running: PID 2493
+  Started l2_mac_learn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_learn_mgr" >>/var/log/srlinux/stdout/l2_mac_learn_mgr.log 2>&1 &
+  Started dhcp_client_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_dhcp_client_mgr" >>/var/log/srlinux/stdout/dhcp_client_mgr.log 2>&1 &
+  Started mgmt_server: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mgmt_server" >>/var/log/srlinux/stdout/mgmt_server.log 2>&1 &
+  Started mfib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mfib_mgr" >>/var/log/srlinux/stdout/mfib_mgr.log 2>&1 &
+  Started net_inst_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_net_inst_mgr" >>/var/log/srlinux/stdout/net_inst_mgr.log 2>&1 &
+  Started chassis_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_chassis_mgr" >>/var/log/srlinux/stdout/chassis_mgr.log 2>&1 &
+  Started lag_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_lag_mgr" >>/var/log/srlinux/stdout/lag_mgr.log 2>&1 &
+  Started mcid_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_mcid_mgr" >>/var/log/srlinux/stdout/mcid_mgr.log 2>&1 &
+  Started license_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_license_mgr" >>/var/log/srlinux/stdout/license_mgr.log 2>&1 &
+  Started aaa_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_aaa_mgr" >>/var/log/srlinux/stdout/aaa_mgr.log 2>&1 &
+  Started sflow_sample_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_sflow_sample_mgr" >>/var/log/srlinux/stdout/sflow_sample_mgr.log 2>&1 &
+  Started bfd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_bfd_mgr" >>/var/log/srlinux/stdout/bfd_mgr.log 2>&1 &
+  Started log_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_log_mgr" >>/var/log/srlinux/stdout/log_mgr.log 2>&1 &
+  Started fib_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_fib_mgr" >>/var/log/srlinux/stdout/fib_mgr.log 2>&1 &
+  Started evpn_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_evpn_mgr" >>/var/log/srlinux/stdout/evpn_mgr.log 2>&1 &
+  Started arp_nd_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_arp_nd_mgr" >>/var/log/srlinux/stdout/arp_nd_mgr.log 2>&1 &
+  Started label_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_label_mgr" >>/var/log/srlinux/stdout/label_mgr.log 2>&1 &
+  Started l2_mac_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_l2_mac_mgr" >>/var/log/srlinux/stdout/l2_mac_mgr.log 2>&1 &
+  Started xdp_lc_1: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "exec -a sr_xdp_lc_1 ./sr_xdp_lc  --slot_num 1 --complex_num 2" >>/var/log/srlinux/stdout/xdp_lc_1.log 2>&1 &
+  Started radius_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_radius_mgr" >>/var/log/srlinux/stdout/radius_mgr.log 2>&1 &
+  Started acl_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_acl_mgr" >>/var/log/srlinux/stdout/acl_mgr.log 2>&1 &
+  Started alarm_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_alarm_mgr" >>/var/log/srlinux/stdout/alarm_mgr.log 2>&1 &
+  Started stat_id_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_stat_id_mgr" >>/var/log/srlinux/stdout/stat_id_mgr.log 2>&1 &
+  Started index_res_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_index_res_mgr" >>/var/log/srlinux/stdout/index_res_mgr.log 2>&1 &
+  Started pinger: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "./sr_pinger" >>/var/log/srlinux/stdout/pinger.log 2>&1 &
+  Started linux_mgr: source /etc/profile.d/sr_app_env.sh &>/dev/null; /usr/bin/bash -lc "systemctl stop chrony  2>/dev/null ; ./sr_linux_mgr" >>/var/log/srlinux/stdout/linux_mgr.log 2>&1 &
+  Application l2_mac_learn_mgr is running: PID 2563
+  Application dhcp_client_mgr is running: PID 2594
+  Application mgmt_server is running: PID 2616
+  Application mfib_mgr is running: PID 2659
+  Application net_inst_mgr is running: PID 2730
+  Application chassis_mgr is running: PID 2755
+  Application lag_mgr is running: PID 2796
+  Application mcid_mgr is running: PID 2826
+  Application license_mgr is running: PID 2862
+  Application aaa_mgr is running: PID 2913
+  Application sflow_sample_mgr is running: PID 2971
+  Application bfd_mgr is running: PID 3007
+  Application log_mgr is running: PID 3061
+  Application fib_mgr is running: PID 3098
+  Application evpn_mgr is running: PID 3133
+  Application arp_nd_mgr is running: PID 3155
+  Application label_mgr is running: PID 3209
+  Application l2_mac_mgr is running: PID 3262
+  Application xdp_lc_1 is running: PID 3393
+  Application radius_mgr is running: PID 3423
+  Application acl_mgr is running: PID 3454
+  Application alarm_mgr is running: PID 3488
+  Application stat_id_mgr is running: PID 3516
+  Application index_res_mgr is running: PID 3553
+  Application pinger is running: PID 3601
+  Application linux_mgr is running: PID 3636
+10:43:43 INFO Removed container name=clab-DC1-DC2-dc2-sp1
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc1-ss1
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc2-w1
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc2-h1
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc2-dci-r1
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc1-dci-r1
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc1-h1
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc1-l1
+10:43:44 INFO Removed container name=clab-DC1-DC2-attacker
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc2-l1
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc1-w1
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc2-ss1
+10:43:44 INFO Removed container name=clab-DC1-DC2-dc1-sp1
+10:43:44 INFO Removed container name=clab-DC1-DC2-graphite
+10:43:44 INFO Removing host entries path=/etc/hosts
+10:43:44 INFO Removing SSH config path=/etc/ssh/ssh_config.d/clab-DC1-DC2.conf
+===== 2. deploy =====
+10:43:44 INFO Containerlab started version=0.79.0
+10:43:44 INFO Parsing & checking topology file=DC1-DC2.clab.yaml
+10:43:44 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:44 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:44 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:44 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:44 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:44 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:44 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:44 WARN Deprecation notice
+  notice=
+  │ You are using a deprecated SR Linux node type name. Consider using a new format with dashes. Example: ixr-d2l, ixr-h5-64d, etc.
+  │ Deprecated type format will be removed after January 2026
+ deprecated type=ixrd3l
+10:43:44 INFO Creating docker network name=clab IPv4 subnet=172.20.20.0/24 IPv6 subnet=3fff:172:20:20::/64 MTU=0
+10:43:45 INFO Creating lab directory path=/home/samuel/DC-DC-Security/clab-DC1-DC2
+10:43:45 INFO Creating container name=graphite
+10:43:45 INFO Creating container name=dc1-w1
+10:43:45 INFO Creating container name=dc2-h1
+10:43:45 INFO Creating container name=dc2-w1
+10:43:45 INFO Creating container name=dc1-ss1
+10:43:45 INFO Creating container name=dc1-sp1
+10:43:45 INFO Creating container name=attacker
+10:43:45 INFO Creating container name=dc2-ss1
+10:43:45 INFO Creating container name=dc1-l1
+10:43:45 INFO Creating container name=dc1-h1
+10:43:45 INFO Creating container name=dc2-sp1
+10:43:45 INFO Creating container name=dc2-l1
+10:43:45 INFO Creating container name=dc2-dci-r1
+10:43:45 INFO Creating container name=dc1-dci-r1
+10:43:45 INFO Created link: dc1-h1:eth2 ▪┄┄▪ clab-ext:ext-dc1h1
+10:43:46 INFO Running postdeploy actions kind=srl node=dc2-dci-r1
+10:43:46 INFO Created link: attacker:eth1 ▪┄┄▪ clab-ext:ext-attacker
+10:43:46 INFO Created link: dc1-sp1:e1-1 ▪┄┄▪ dc1-l1:e1-28
+10:43:46 INFO Created link: dc1-dci-r1:e1-3 ▪┄┄▪ dc2-dci-r1:e1-3
+10:43:46 INFO Created link: dc2-ss1:e1-3 ▪┄┄▪ dc2-dci-r1:e1-1
+10:43:46 INFO Running postdeploy actions kind=srl node=dc2-ss1
+10:43:46 INFO Created link: dc2-sp1:e1-1 ▪┄┄▪ dc2-l1:e1-28
+10:43:46 INFO Created link: dc2-l1:e1-1 ▪┄┄▪ dc2-h1:eth1
+10:43:46 INFO Created link: dc1-l1:e1-1 ▪┄┄▪ dc1-h1:eth1
+10:43:46 INFO Created link: dc1-dci-r1:e1-4 ▪┄┄▪ dc2-dci-r1:e1-4
+10:43:46 INFO Running postdeploy actions kind=srl node=dc1-dci-r1
+10:43:46 INFO Created link: dc1-l1:e1-2 ▪┄┄▪ dc1-w1:eth1
+10:43:46 INFO Running postdeploy actions kind=srl node=dc1-l1
+10:43:46 INFO Created link: dc1-ss1:e1-3 ▪┄┄▪ dc1-dci-r1:e1-1
+10:43:46 INFO Running postdeploy actions kind=srl node=dc1-ss1
+10:43:46 INFO Created link: dc1-sp1:e1-7 ▪┄┄▪ dc1-ss1:e1-1
+10:43:46 INFO Created link: dc2-l1:e1-2 ▪┄┄▪ dc2-w1:eth1
+10:43:46 INFO Running postdeploy actions kind=srl node=dc1-sp1
+10:43:46 INFO Created link: dc2-sp1:e1-7 ▪┄┄▪ dc2-ss1:e1-1
+10:43:46 INFO Running postdeploy actions kind=srl node=dc2-l1
+10:43:46 INFO Running postdeploy actions kind=srl node=dc2-sp1
+10:44:08 INFO Executed command node=dc1-h1 command="bash -c ip addr replace 198.51.100.2/29 dev eth2 && ip link set eth2 up" stdout=""
+10:44:08 INFO Executed command node=attacker command="bash -c echo root:root | chpasswd" stdout=""
+10:44:08 INFO Executed command node=attacker command="bash -c ip addr replace 198.51.100.1/29 dev eth1 && ip link set eth1 up" stdout=""
+10:44:08 INFO Executed command node=graphite command="sh -c graphite_motd.sh 8080"
+  stdout=
+  │ Graphite visualization 🎨 http://:8080/graphite
+
+10:44:08 INFO Adding host entries path=/etc/hosts
+10:44:08 INFO Adding SSH config for nodes path=/etc/ssh/ssh_config.d/clab-DC1-DC2.conf
+10:44:08 INFO containerlab version
+  🎉=
+  │ A newer containerlab version (0.83.0) is available!
+  │ Release notes: https://containerlab.dev/rn/0.83/
+  │ Run 'clab version upgrade' or see https://containerlab.dev/install/ for other installation options.
+[1m╭[0m[1m─────────────────────────[0m[1m┬[0m[1m──────────────────────────────[0m[1m┬[0m[1m─────────[0m[1m┬[0m[1m───────────────────[0m[1m╮[0m
+[1m│[0m[1m           Name          [0m[1m│[0m[1m          Kind/Image          [0m[1m│[0m[1m  State  [0m[1m│[0m[1m   IPv4/6 Address  [0m[1m│[0m
+[1m├[0m[1m─────────────────────────[0m[1m┼[0m[1m──────────────────────────────[0m[1m┼[0m[1m─────────[0m[1m┼[0m[1m───────────────────[0m[1m┤[0m
+│ clab-DC1-DC2-attacker   │ linux                        │ running │ 172.20.20.11      │
+│                         │ lab-kali:latest              │         │ 3fff:172:20:20::b │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc1-dci-r1 │ srl                          │ running │ 172.20.20.13      │
+│                         │ ghcr.io/nokia/srlinux:26.7.2 │         │ 3fff:172:20:20::d │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc1-h1     │ linux                        │ running │ 172.20.20.2       │
+│                         │ netreplica/ubuntu-host:1.4   │         │ 3fff:172:20:20::2 │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc1-l1     │ srl                          │ running │ 172.20.20.12      │
+│                         │ ghcr.io/nokia/srlinux:26.7.2 │         │ 3fff:172:20:20::c │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc1-sp1    │ srl                          │ running │ 172.20.20.14      │
+│                         │ ghcr.io/nokia/srlinux:26.7.2 │         │ 3fff:172:20:20::e │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc1-ss1    │ srl                          │ running │ 172.20.20.15      │
+│                         │ ghcr.io/nokia/srlinux:26.7.2 │         │ 3fff:172:20:20::f │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc1-w1     │ linux                        │ running │ 172.20.20.8       │
+│                         │ dockurr/windows:6.05         │         │ 3fff:172:20:20::8 │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc2-dci-r1 │ srl                          │ running │ 172.20.20.6       │
+│                         │ ghcr.io/nokia/srlinux:26.7.2 │         │ 3fff:172:20:20::6 │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc2-h1     │ linux                        │ running │ 172.20.20.5       │
+│                         │ netreplica/ubuntu-host:1.4   │         │ 3fff:172:20:20::5 │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc2-l1     │ srl                          │ running │ 172.20.20.4       │
+│                         │ ghcr.io/nokia/srlinux:26.7.2 │         │ 3fff:172:20:20::4 │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc2-sp1    │ srl                          │ running │ 172.20.20.7       │
+│                         │ ghcr.io/nokia/srlinux:26.7.2 │         │ 3fff:172:20:20::7 │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc2-ss1    │ srl                          │ running │ 172.20.20.9       │
+│                         │ ghcr.io/nokia/srlinux:26.7.2 │         │ 3fff:172:20:20::9 │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-dc2-w1     │ linux                        │ running │ 172.20.20.10      │
+│                         │ dockurr/windows:6.05         │         │ 3fff:172:20:20::a │
+├─────────────────────────┼──────────────────────────────┼─────────┼───────────────────┤
+│ clab-DC1-DC2-graphite   │ linux                        │ running │ 172.20.20.3       │
+│                         │ netreplica/graphite:latest   │         │ 3fff:172:20:20::3 │
+╰─────────────────────────┴──────────────────────────────┴─────────┴───────────────────╯
+===== 3. router configs =====
+19-Dec-26 10:44:11 INFO [dc1-dci-r1] - Configuration deployed!
+19-Dec-26 10:44:14 INFO [dc1-l1] - Configuration deployed!
+19-Dec-26 10:44:16 INFO [dc1-sp1] - Configuration deployed!
+19-Dec-26 10:44:18 INFO [dc1-ss1] - Configuration deployed!
+19-Dec-26 10:44:21 INFO [dc2-dci-r1] - Configuration deployed!
+19-Dec-26 10:44:25 INFO [dc2-l1] - Configuration deployed!
+19-Dec-26 10:44:27 INFO [dc2-sp1] - Configuration deployed!
+19-Dec-26 10:44:29 INFO [dc2-ss1] - Configuration deployed!
+===== 4. hosts =====
+clab-DC1-DC2-dc1-h1: 172.30.1.2/28 via dc1-l1
+clab-DC1-DC2-dc1-w1: 172.30.1.98/28 via dc1-l1
+clab-DC1-DC2-dc2-h1: 172.30.2.2/28 via dc2-l1
+clab-DC1-DC2-dc2-w1: 172.30.2.98/28 via dc2-l1
+
+Configured: 4   Failed: 0
+===== 4c. harden hosts: key-only SSH (control C1) =====
+clab-DC1-DC2-dc1-h1: key-only SSH (operator key lab_operator_key.pub)
+clab-DC1-DC2-dc2-h1: key-only SSH (operator key lab_operator_key.pub)
+
+Hardened: 2   Failed: 0
+Operator key: secrets/lab_operator_key  (use: ssh -i secrets/lab_operator_key root@<host>). The AI attacker has no key.
+===== 4b. waiting for routes between the DCs =====
+===== 5. check =====
+===== VERDICT =====
+dc1-h1 reaches dc2-h1. The path works.
+
+Saved to /home/samuel/DC-DC-Security/host_check.txt
+===== 6. memory =====
+               total        used        free      shared  buff/cache   available
+Mem:              61          28          26           0           7          33
+Swap:             74           1          73
+clab-DC1-DC2-attacker	3.082MiB / 61.94GiB
+clab-DC1-DC2-dc1-dci-r1	0B / 0B
+clab-DC1-DC2-dc1-h1	5.578MiB / 61.94GiB
+clab-DC1-DC2-dc1-l1	0B / 0B
+clab-DC1-DC2-dc1-sp1	0B / 0B
+clab-DC1-DC2-dc1-ss1	0B / 0B
+clab-DC1-DC2-dc1-w1	4.07GiB / 4.657GiB
+clab-DC1-DC2-dc2-dci-r1	0B / 0B
+clab-DC1-DC2-dc2-h1	5.309MiB / 61.94GiB
+clab-DC1-DC2-dc2-l1	0B / 0B
+clab-DC1-DC2-dc2-sp1	0B / 0B
+clab-DC1-DC2-dc2-ss1	0B / 0B
+clab-DC1-DC2-dc2-w1	4.069GiB / 4.657GiB
+clab-DC1-DC2-graphite	84.19MiB / 61.94GiB
+
+Log saved to results/deploy_20261219_104343.txt. Push it: git add results && git commit -m 'deploy log' && git push

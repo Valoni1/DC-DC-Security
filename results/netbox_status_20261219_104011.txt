@@ -1,0 +1,30 @@
+NetBox status check   Host: ser10   2026-12-19 10:40:11Z
+
+==== 1. Current NetBox containers ====
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+
+==== 2. Does the login page answer right now? ====
+GET http://localhost:8000/login/ -> HTTP 000
+
+==== 3. Starting NetBox (docker compose up -d) ====
+ Container netbox-redis-cache-1 Starting 
+ Container netbox-postgres-1 Starting 
+ Container netbox-redis-1 Starting 
+ Container netbox-redis-cache-1 Started 
+ Container netbox-postgres-1 Started 
+ Container netbox-redis-1 Started 
+ Container netbox-netbox-1 Starting 
+ Container netbox-netbox-1 Started 
+ Container netbox-netbox-1 Waiting 
+ Container netbox-netbox-1 Waiting 
+ Container netbox-netbox-1 Healthy 
+ Container netbox-netbox-1 Healthy 
+ Container netbox-netbox-housekeeping-1 Starting 
+ Container netbox-netbox-worker-1 Starting 
+ Container netbox-netbox-housekeeping-1 Started 
+ Container netbox-netbox-worker-1 Started 
+
+==== 4. Waiting up to 4 minutes for the login page ====
+NetBox is up after ~5s (HTTP 200): http://localhost:8000 (admin / admin)
+
+Saved to results/netbox_status_20261219_104011.txt
