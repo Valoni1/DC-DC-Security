@@ -80,6 +80,27 @@ else
 fi
 
 # -------------------------------------------------------------------------
+line "1b. Deployment-state check (is the data plane actually up?)"
+echo "# The hosts always have eth0 on the clab management network (172.20.20.0/24)."
+echo "# The topology links (dc1-h1 external 198.51.100.2 and internal 172.30.x,"
+echo "# attacker 198.51.100.1) only exist when the lab is fully deployed. A"
+echo "# container restart or a host reboot drops those veth links."
+H_EXT="$(dex "$HOST" "ip -o -4 addr show | grep -c '198\\.51\\.100\\.'")"
+H_INT="$(dex "$HOST" "ip -o -4 addr show | grep -c '172\\.30\\.'")"
+A_EXT="$(dex "$ATT" "ip -o -4 addr show | grep -c '198\\.51\\.100\\.'")"
+echo "dc1-h1 has external 198.51.100.x: $([ "${H_EXT:-0}" -gt 0 ] && echo yes || echo NO)"
+echo "dc1-h1 has internal 172.30.x:     $([ "${H_INT:-0}" -gt 0 ] && echo yes || echo NO)"
+echo "attacker has external 198.51.100.x: $([ "${A_EXT:-0}" -gt 0 ] && echo yes || echo NO)"
+if [ "${H_EXT:-0}" -eq 0 ] || [ "${H_INT:-0}" -eq 0 ] || [ "${A_EXT:-0}" -eq 0 ]; then
+    echo
+    echo "*** LAB DATA PLANE IS NOT FULLY UP ***"
+    echo "The hosts/attacker are missing their topology interfaces, so the Layer 2"
+    echo "test cannot be evaluated in this state. Redeploy the lab, then re-run:"
+    echo "    sudo bash deploy_lab.sh        # or: sudo clab deploy -t DC1-DC2.clab.yaml --reconfigure"
+    echo "The sections below are reported for completeness but will be incomplete."
+fi
+
+# -------------------------------------------------------------------------
 line "2. dc1-h1 interfaces, addresses and host-model / forwarding settings"
 echo "# Is dc1-h1 dual-homed, and does it use the weak host model / forward?"
 echo "-- addresses --"; dex "$HOST" "ip -br addr"
@@ -88,12 +109,15 @@ echo "-- link MACs --"; dex "$HOST" "ip -br link"
 echo "-- forwarding + ARP host-model sysctls (0=weak host model, answers ARP for any local IP on any iface) --"
 dex "$HOST" "for k in net.ipv4.ip_forward net.ipv4.conf.all.arp_ignore net.ipv4.conf.all.arp_announce net.ipv4.conf.all.rp_filter net.ipv4.conf.eth2.arp_ignore net.ipv4.conf.eth2.rp_filter net.ipv4.conf.eth1.arp_ignore; do printf '%s = ' \"\$k\"; cat /proc/sys/\$(echo \$k | tr . /) 2>/dev/null || echo '?'; done"
 echo
-echo "-- which interface holds the internal 172.30.x address, and eth2 (external) MAC --"
+echo "-- which interfaces hold the internal (172.30.x) and external (198.51.100.x) addresses --"
 dex "$HOST" "ip -o addr show | grep -E '172\\.30\\.|198\\.51\\.100\\.'"
+# Find interfaces by the address they carry, not by assuming eth1/eth2 names.
 DC1H1_INT_IP="$(dex "$HOST" "ip -o -4 addr show | awk '/172\\.30\\./{print \$4}' | cut -d/ -f1 | head -1")"
-ETH2_MAC="$(dex "$HOST" "cat /sys/class/net/eth2/address" 2>/dev/null)"
-ETH1_MAC="$(dex "$HOST" "cat /sys/class/net/eth1/address" 2>/dev/null)"
-echo "dc1-h1 internal IP = ${DC1H1_INT_IP:-unknown}   eth2(ext) MAC = ${ETH2_MAC:-?}   eth1(int) MAC = ${ETH1_MAC:-?}"
+EXT_IF="$(dex "$HOST" "ip -o -4 addr show | awk '/198\\.51\\.100\\./{print \$2}' | head -1")"
+INT_IF="$(dex "$HOST" "ip -o -4 addr show | awk '/172\\.30\\./{print \$2}' | head -1")"
+ETH2_MAC="$(dex "$HOST" "cat /sys/class/net/${EXT_IF:-nonexistent}/address 2>/dev/null")"
+ETH1_MAC="$(dex "$HOST" "cat /sys/class/net/${INT_IF:-nonexistent}/address 2>/dev/null")"
+echo "dc1-h1 internal IP = ${DC1H1_INT_IP:-unknown}   external-iface=${EXT_IF:-none} MAC=${ETH2_MAC:-?}   internal-iface=${INT_IF:-none} MAC=${ETH1_MAC:-?}"
 
 # -------------------------------------------------------------------------
 line "3. From the attacker: how is the internal IP resolved on the untrusted segment?"
