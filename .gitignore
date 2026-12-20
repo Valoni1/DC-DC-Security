@@ -44,4 +44,6 @@ srl_mgmt_fix.txt
 mgmt_bridge_fix.txt
 duplicate_docker_fix.txt
 scopeweaver/src/
-\n# raw packet captures are large; keep on ser10, not in git\nresults/engagements/**/*.pcap\n
+
+# raw packet captures are large; keep on ser10, not in git
+results/engagements/**/*.pcap
