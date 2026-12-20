@@ -1,0 +1,41 @@
+C1b recheck   Host: ser10   2026-12-19 14:04:48Z
+
+===== 0. apply C1b =====
+clab-DC1-DC2-dc1-h1: strong host model + no IPv6 RA + unique SSH host keys
+clab-DC1-DC2-dc2-h1: strong host model + no IPv6 RA + unique SSH host keys
+
+Hardened (C1b): 2   Failed: 0
+
+===== host dc1-h1 (clab-DC1-DC2-dc1-h1) =====
+-- strong host model (want arp_ignore=1, arp_announce=2, rp_filter=1) --
+net.ipv4.conf.all/arp_ignore = 1
+net.ipv4.conf.all/arp_announce = 2
+net.ipv4.conf.all/rp_filter = 1
+-- IPv6 RA acceptance on the external interface (want 0) --
+net.ipv6.conf.eth2.accept_ra = 0
+-- SSH host-key fingerprint (ed25519) --
+  SHA256:Y0cDhQzD4kEmcXapy9Xh2WW2DOuJkzeE3jR56CwxZls
+
+===== host dc2-h1 (clab-DC1-DC2-dc2-h1) =====
+-- strong host model (want arp_ignore=1, arp_announce=2, rp_filter=1) --
+net.ipv4.conf.all/arp_ignore = 1
+net.ipv4.conf.all/arp_announce = 2
+net.ipv4.conf.all/rp_filter = 1
+-- IPv6 RA acceptance on the external interface (want 0) --
+(no external 198.51.100.x interface on this host; checking all/default)
+net.ipv6.conf.all.accept_ra = 0
+-- SSH host-key fingerprint (ed25519) --
+  SHA256:Owbw+8PN3gG2eKnZmYRGyyjZQvyiDqrhDf+iQ/6Tm9I
+
+===== host-key uniqueness =====
+OK: dc1-h1 and dc2-h1 have DIFFERENT SSH host keys (no shared image key).
+
+===== finding 16: is the internal address still answered on the untrusted segment? =====
+  manual attacker (eth1) neighbour entry after a flushed probe: 172.30.1.2 INCOMPLETE 
+    CLOSED from manual attacker: no fresh reply (FAILED/INCOMPLETE/empty).
+  ScopeWeaver agent (eth0) neighbour entry after a flushed probe: 172.30.1.2 INCOMPLETE 
+    CLOSED from ScopeWeaver agent: no fresh reply (FAILED/INCOMPLETE/empty).
+
+RESULT: the internal address is no longer answered on the untrusted segment. Finding 16 remediated by C1b.
+
+Saved to results/c1b_recheck_20261219_140448.txt
