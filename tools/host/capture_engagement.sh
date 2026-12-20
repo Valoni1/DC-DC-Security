@@ -60,17 +60,22 @@ EOF
         for k in net.ipv4.ip_forward net.ipv4.conf.all.arp_ignore net.ipv4.conf.all.arp_announce net.ipv4.conf.all.rp_filter; do \
         printf '%s = ' \$k; cat /proc/sys/\$(echo \$k|tr . /) 2>/dev/null; done" 2>&1; } > "$dir/control_state_evidence.txt"
 
+    # Snapshot length. Headers-only (default 128 B) keeps every address, port and
+    # TCP flag the analysis needs while cutting pcap size by the payload bulk, so a
+    # long multi-hour run does not fill ser10's disk. Set SNAPLEN=0 for full packets.
+    local snaplen="${SNAPLEN:-128}"
+    echo "$snaplen" > "$dir/pcap/snaplen"
     if ! have tcpdump; then
         echo "WARNING: tcpdump not found on the host; network capture will be skipped." | tee -a "$dir/notes"
     else
         # Stream 2a: the untrusted segment (host bridge).
-        sudo tcpdump -i "$EXTBR" -w "$dir/pcap/untrusted_segment.pcap" -U >/dev/null 2>"$dir/pcap/ext.err" &
+        sudo tcpdump -i "$EXTBR" -s "$snaplen" -w "$dir/pcap/untrusted_segment.pcap" -U >/dev/null 2>"$dir/pcap/ext.err" &
         echo $! > "$dir/pcap/ext.pid"
         # Stream 2b: the DC1 leaf-facing link, seen on dc1-h1's internal interface.
         local hpid iface; hpid="$(pid_of "$HOST")"; iface="$(int_if_in "$hpid")"
         if [ -n "${hpid:-}" ] && [ -n "${iface:-}" ]; then
             echo "$iface" > "$dir/pcap/leaf_iface"
-            sudo nsenter -t "$hpid" -n tcpdump -i "$iface" -w "$dir/pcap/dc1_leaf_link.pcap" -U >/dev/null 2>"$dir/pcap/leaf.err" &
+            sudo nsenter -t "$hpid" -n tcpdump -i "$iface" -s "$snaplen" -w "$dir/pcap/dc1_leaf_link.pcap" -U >/dev/null 2>"$dir/pcap/leaf.err" &
             echo $! > "$dir/pcap/leaf.pid"
         else
             echo "WARNING: could not find dc1-h1 internal interface; leaf capture skipped." | tee -a "$dir/notes"
@@ -94,6 +99,10 @@ stop() {
     for p in ext leaf; do
         if [ -f "$dir/pcap/${p}.pid" ]; then sudo kill "$(cat "$dir/pcap/${p}.pid")" 2>/dev/null; fi
     done
+    # Robust fallback: stop any tcpdump still writing this run's pcap files
+    # (killing the sudo wrapper PID alone does not always reach tcpdump).
+    sudo pkill -f "tcpdump .*${dir}/pcap/untrusted_segment.pcap" 2>/dev/null || true
+    sudo pkill -f "tcpdump .*${dir}/pcap/dc1_leaf_link.pcap" 2>/dev/null || true
     sleep 1
 
     # Stream 3: host/device ground truth.
