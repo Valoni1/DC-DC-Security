@@ -1,0 +1,2 @@
+run_id,control_state,replicate,t0_iso,t1_iso,duration_s,pkts_ext,pkts_leaf,dc1h1_auth_new_lines,notes
+C1b_r1_20261219_143221,C1b,1,2026-12-19T14:32:21Z,2026-12-19T23:22:38Z,31817,2661306,708072,0,

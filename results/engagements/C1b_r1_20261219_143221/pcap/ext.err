@@ -1,0 +1,4 @@
+tcpdump: listening on clab-ext, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+2661306 packets captured
+2661374 packets received by filter
+68 packets dropped by kernel
