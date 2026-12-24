@@ -1,0 +1,31 @@
+# egress / harness containment recheck
+when : 2026-12-24T15:56:29Z
+host : ser10
+mgmt network : 172.20.20.0/243fff:172:20:20::/64   probe ip : 172.20.20.3
+scopeweaver container : src-scopeweaver-1
+
+== 1. egress lock ==
+FAIL  egress chain SCOPEWEAVER_EGRESS exists
+FAIL  DOCKER-USER jumps to SCOPEWEAVER_EGRESS
+FAIL  egress chain drops the management network
+
+-- egress chain contents --
+iptables: No chain/target/match by that name.
+(chain absent)
+
+== 2. harness firewall ==
+FAIL  harness chain HARNESS_FW exists
+FAIL  INPUT jumps to HARNESS_FW
+
+-- harness chain contents --
+iptables: No chain/target/match by that name.
+(chain absent)
+
+== 3. active reachability from the agent container (best effort) ==
+OPEN
+FAIL  agent reached 172.20.20.3:22 on the management network (containment NOT holding)
+
+RESULT: 0 passed, 6 failed
+Containment is NOT fully in force; re-apply before any engagement:
+  sudo ./scopeweaver/restrict_egress.sh
+  sudo ./scopeweaver/firewall_harness.sh
