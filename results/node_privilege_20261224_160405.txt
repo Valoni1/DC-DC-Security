@@ -1,0 +1,33 @@
+# node privilege / host-device exposure diagnostic
+when : 2026-12-24T16:04:05Z
+host : ser10
+A node is a concern if CapEff is an all-capabilities mask OR a host block
+device (nvme/sd/vd) is visible inside it.
+
+CONTAINER                  CapEff               PRIVILEGED HOST_BLOCK_DEVS_VISIBLE
+clab-DC1-DC2-attacker      000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc1-dci-r1    000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc1-h1        000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc1-l1        000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc1-sp1       000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc1-ss1       000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc1-w1        000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc2-dci-r1    000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc2-h1        000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc2-l1        000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc2-sp1       000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc2-ss1       000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-dc2-w1        000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+clab-DC1-DC2-graphite      000001ffffffffff     true       nvme0 nvme0n1 nvme0n1p1 nvme0n1p2 nvme0n1p3 nvme1 nvme1n1 nvme1n1p1 nvme1n1p2 nvme1n1p3 nvme1n1p4 nvme1n1p5  <= ALL CAPS <= HOST DEVS
+src-scopeweaver-1          00000000a80425fb     false      (none)
+
+Interpretation and proposed change (reversible, to validate on ser10):
+ - The SR Linux nodes need some privilege to run, so do NOT blanket-drop
+   all capabilities. The escape depended on the HOST BLOCK DEVICE being
+   visible, so the first, safest step is to stop exposing host disks to
+   the containers; the loop-mount escape then fails even with full caps.
+ - The attacker (Kali) and the ScopeWeaver worker do not need any host
+   device or elevated capability; they can be dropped to a minimal set.
+ - Apply one change at a time and re-run this diagnostic plus the lab
+   check (check_hosts_dc1_dc2.py) so a privilege change that breaks the
+   fabric is caught immediately.
