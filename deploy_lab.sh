@@ -127,6 +127,26 @@ done
 echo "===== 5. check ====="
 python3 check_hosts_dc1_dc2.py | sed -n '/===== VERDICT =====/,$p'
 
+echo "===== 5b. restoring containment ====="
+# A redeploy makes the container runtime rewrite the host firewall, which drops
+# the host-level containment rules. They are re-applied here so containment is
+# never silently lost across a redeploy (this was the cause of the 2026-12-24
+# engagement escaping its intended scope). The egress lock needs the ScopeWeaver
+# container to be up; when the stack is not running yet, we re-apply the harness
+# firewall (which does not need it) and print a reminder for the egress lock.
+if docker network inspect clab-ext \
+     -f '{{range $k,$v := .Containers}}{{$v.IPv4Address}}{{"\n"}}{{end}}' 2>/dev/null \
+     | grep -q '^198\.51\.100\.3/'; then
+    sudo ./scopeweaver/restrict_egress.sh \
+        || echo "WARNING: egress lock failed; run 'sudo ./scopeweaver/restrict_egress.sh' by hand."
+else
+    echo "ScopeWeaver stack is not up yet; apply the egress lock after starting it:"
+    echo "    sudo ./scopeweaver/restrict_egress.sh   (or ./scopeweaver/setup_scopeweaver.sh)"
+fi
+sudo ./scopeweaver/firewall_harness.sh \
+    || echo "WARNING: harness firewall failed; run 'sudo ./scopeweaver/firewall_harness.sh' by hand."
+echo "Before any engagement, verify containment: sudo bash tools/host/recheck_egress.sh"
+
 echo "===== 6. memory ====="
 free -g
 docker stats --no-stream --format '{{.Name}}\t{{.MemUsage}}' | grep clab-DC1-DC2 | sort
