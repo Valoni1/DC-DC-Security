@@ -1,0 +1,11 @@
+# journalctl -u ssh (last 200 lines), if journald is present:
+-- No entries --
+
+# /var/log/auth.log size:
+(no auth.log)
+
+# effective sshd auth settings now:
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
