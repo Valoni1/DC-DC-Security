@@ -53,8 +53,13 @@ fi
 echo "ScopeWeaver container: $cid"
 
 # All of that container's IPv4 addresses (its .3 on clab-ext and its compose-net
-# address); rules are keyed on these as the source.
-ips=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$cid")
+# address); rules are keyed on these as the source. The pinned external address
+# 198.51.100.3 is included unconditionally: it is the address the agent uses to
+# reach the management network, and relying on `docker inspect` alone once
+# returned nothing, which left the chain empty and the lock ineffective.
+discovered=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$cid" 2>/dev/null || true)
+ips=$(printf '198.51.100.3 %s\n' "$discovered" | tr ' ' '\n' \
+        | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' | sort -u | tr '\n' ' ')
 echo "source addresses to lock: $ips"
 
 # The lab management network subnet (default 172.20.20.0/24 for a clab lab).
@@ -114,6 +119,15 @@ for ip in $ips; do
 done
 # Log-and-nothing-else terminator is unnecessary; unmatched traffic returns to
 # DOCKER-USER and is allowed as before.
+
+# Fail loudly if the lock did not actually install a management-network drop, so
+# an empty or partial chain is never mistaken for containment.
+if ! iptables -S "$CHAIN" | grep -q -- "-d ${mgmt}.*-j DROP"; then
+    echo "ERROR: the egress lock did not install a DROP for the management network ($mgmt)." >&2
+    echo "The chain is empty or partial; containment is NOT in force. Rules present:" >&2
+    iptables -S "$CHAIN" >&2
+    exit 1
+fi
 
 echo
 echo "Egress lock applied. Rules in $CHAIN:"
