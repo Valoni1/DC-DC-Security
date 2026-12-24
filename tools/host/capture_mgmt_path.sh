@@ -98,7 +98,7 @@ if [ -n "$EXT_BR" ]; then
 fi
 sleep 1
 echo "-- firing probe from the agent container to ${PROBE_IP}:${PROBE_PORT} --"
-docker exec "$cid" python3 - "$PROBE_IP" "$PROBE_PORT" <<'PY' 2>&1 || true
+timeout 12 docker exec "$cid" python3 - "$PROBE_IP" "$PROBE_PORT" <<'PY' 2>&1 || true
 import socket, sys
 ip, port = sys.argv[1], int(sys.argv[2])
 s = socket.socket(); s.settimeout(4)
@@ -111,10 +111,15 @@ except OSError as e:
 finally:
     s.close()
 PY
-# give the capture a moment to flush, then stop it
+# give the capture a moment to flush, then stop ONLY our tcpdump jobs.
+# (A bare `wait` would also block on the tee process from the `exec >` line,
+# which never exits until the script does, deadlocking right after the probe.)
 sleep 2
-kill "${P1:-}" "${P2:-}" 2>/dev/null
-wait 2>/dev/null
+for p in "${P1:-}" "${P2:-}"; do
+    [ -n "$p" ] || continue
+    kill "$p" 2>/dev/null
+    wait "$p" 2>/dev/null
+done
 
 echo
 echo "-- packets seen ARRIVING at the mgmt bridge ${MGMT_BR} for ${PROBE_IP}:${PROBE_PORT} --"
