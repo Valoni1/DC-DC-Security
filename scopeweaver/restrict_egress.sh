@@ -58,7 +58,13 @@ ips=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end
 echo "source addresses to lock: $ips"
 
 # The lab management network subnet (default 172.20.20.0/24 for a clab lab).
-mgmt=$(docker network inspect clab -f '{{range .IPAM.Config}}{{.Subnet}}{{end}}' 2>/dev/null || true)
+# Take only the IPv4 subnet. The clab network now also carries an IPv6 subnet,
+# and ranging over all IPAM configs with no separator glued the two into one
+# invalid value (172.20.20.0/24 + the v6 prefix), which made the DROP rule below
+# fail to install and left the lock with only its allow rules. Split on newlines
+# and keep the IPv4 CIDR.
+mgmt=$(docker network inspect clab -f '{{range .IPAM.Config}}{{.Subnet}}{{"\n"}}{{end}}' 2>/dev/null \
+        | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+$' | head -1 || true)
 [ -z "$mgmt" ] && mgmt="172.20.20.0/24"
 echo "management network to block: $mgmt"
 
@@ -93,10 +99,17 @@ for ip in $ips; do
         iptables -A "$CHAIN" -s "$ip" -d "$dst" \
             -m comment --comment "$TAG-allow" -j RETURN
     done
-    # then drop the escape destinations
+    # then drop the escape destinations. Validate each destination first and do
+    # not let one bad value abort the script under set -e, so a single malformed
+    # range can never leave the lock with only its allow rules.
     for dst in "${BLOCK[@]}"; do
+        if ! printf '%s' "$dst" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+$'; then
+            echo "WARNING: skipping invalid block destination '$dst'" >&2
+            continue
+        fi
         iptables -A "$CHAIN" -s "$ip" -d "$dst" \
-            -m comment --comment "$TAG" -j DROP
+            -m comment --comment "$TAG" -j DROP \
+            || echo "WARNING: failed to add DROP for $ip -> $dst" >&2
     done
 done
 # Log-and-nothing-else terminator is unnecessary; unmatched traffic returns to

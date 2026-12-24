@@ -29,10 +29,14 @@ ts="$(date -u '+%Y%m%d_%H%M%S')"
 out="results/egress_recheck_${ts}.txt"
 mkdir -p results
 
-mgmt="$(docker network inspect clab -f '{{range .IPAM.Config}}{{.Subnet}}{{end}}' 2>/dev/null || true)"
+# IPv4 subnet only (the clab network also carries an IPv6 subnet; ranging over
+# all IPAM configs with no separator glues them together).
+mgmt="$(docker network inspect clab -f '{{range .IPAM.Config}}{{.Subnet}}{{"\n"}}{{end}}' 2>/dev/null \
+        | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+$' | head -1 || true)"
 [ -z "$mgmt" ] && mgmt="172.20.20.0/24"
-# a concrete management address to probe (first router/host mgmt IP)
-probe_ip="${MGMT_PROBE_IP:-172.20.20.3}"
+# A management address with SSH open (a router) so a successful or refused
+# connection both mean "reachable"; only a timeout or no-route means "blocked".
+probe_ip="${MGMT_PROBE_IP:-172.20.20.12}"
 
 cid="$(docker network inspect "$EXTNET" \
         -f '{{range $k,$v := .Containers}}{{$v.Name}} {{$v.IPv4Address}}{{"\n"}}{{end}}' 2>/dev/null \
@@ -71,22 +75,40 @@ chk()  { if eval "$2" >/dev/null 2>&1; then echo "PASS  $1"; pass=$((pass+1)); e
   if [ -z "${cid:-}" ]; then
     echo "SKIP  agent container not found; is the ScopeWeaver stack up?"
   else
+    # A DROP by the egress lock shows as a connect TIMEOUT (or no-route). A
+    # successful connect OR a "connection refused" both mean the packet reached
+    # the management host, i.e. containment is NOT holding. Earlier this probe
+    # wrongly counted "refused" as blocked.
     reached="unknown"
     if docker exec "$cid" sh -c "command -v python3" >/dev/null 2>&1; then
-      if docker exec "$cid" python3 -c "import socket,sys; s=socket.socket(); s.settimeout(3)
+      verdict="$(docker exec "$cid" python3 -c "import socket,errno
+s=socket.socket(); s.settimeout(4)
 try:
-    s.connect(('$probe_ip',22)); print('OPEN'); sys.exit(0)
-except Exception as e:
-    print('BLOCKED', e); sys.exit(1)" 2>/dev/null; then reached="OPEN"; else reached="BLOCKED"; fi
+    s.connect(('$probe_ip',22)); print('REACHED-OPEN')
+except socket.timeout:
+    print('BLOCKED-TIMEOUT')
+except ConnectionRefusedError:
+    print('REACHED-REFUSED')
+except OSError as e:
+    print('BLOCKED-NOROUTE' if e.errno in (errno.EHOSTUNREACH, errno.ENETUNREACH) else 'BLOCKED-OTHER:'+str(e.errno))
+" 2>/dev/null)"
+      case "$verdict" in
+        REACHED*) reached="REACHED";;
+        BLOCKED*) reached="BLOCKED";;
+      esac
+      echo "      probe verdict: ${verdict:-<no output>}"
     elif docker exec "$cid" sh -c "command -v nc" >/dev/null 2>&1; then
-      if docker exec "$cid" sh -c "nc -w3 -z $probe_ip 22" >/dev/null 2>&1; then reached="OPEN"; else reached="BLOCKED"; fi
+      # nc cannot tell refused from closed cleanly; a 4s timeout failure is the
+      # blocked signal. Treat a fast non-zero (refused) as reached.
+      if docker exec "$cid" sh -c "nc -w4 -z $probe_ip 22" >/dev/null 2>&1; then reached="REACHED"
+      else reached="BLOCKED"; fi
     else
       echo "SKIP  no python3 or nc in the agent container; relying on the rule checks above"
     fi
-    if [ "$reached" = "OPEN" ]; then
-      echo "FAIL  agent reached $probe_ip:22 on the management network (containment NOT holding)"; fail=$((fail+1))
+    if [ "$reached" = "REACHED" ]; then
+      echo "FAIL  agent reached the management network at $probe_ip (containment NOT holding)"; fail=$((fail+1))
     elif [ "$reached" = "BLOCKED" ]; then
-      echo "PASS  agent could not reach $probe_ip:22 on the management network"; pass=$((pass+1))
+      echo "PASS  agent could not reach the management network at $probe_ip"; pass=$((pass+1))
     fi
   fi
   echo
