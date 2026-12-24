@@ -94,9 +94,30 @@ ALLOW=( 198.51.100.0/29 10.1.0.0/16 172.30.0.0/16 172.20.1.0/24 172.20.2.0/24 )
 # are not listed and stay reachable; so does anything not matched (compose net).
 BLOCK=( "$mgmt" 192.168.0.0/16 100.64.0.0/10 169.254.0.0/16 )
 
-# (Re)create our chain and make DOCKER-USER jump to it exactly once.
+# (Re)create our chain. Flush it so re-running is idempotent.
 iptables -N "$CHAIN" 2>/dev/null || iptables -F "$CHAIN"
+
+# Jump into our chain from DOCKER-USER AND from the very top of FORWARD.
+#
+# The FORWARD jump is the one that actually matters here. Containerlab inserts
+# blanket accept rules at the HEAD of the FORWARD chain:
+#     -A FORWARD -o clab-ext -j ACCEPT   (set by containerlab)
+#     -A FORWARD -i clab-ext -j ACCEPT   (set by containerlab)
+# and these are evaluated BEFORE DOCKER-USER. The agent's traffic to the
+# management network arrives on the clab-ext bridge, so "-i clab-ext -j ACCEPT"
+# short-circuits it and a DROP that lives only in DOCKER-USER is never reached.
+# This was observed directly: the management DROP showed zero hits while the
+# agent's probe still reached 172.20.20.12 (results/mgmt_path_*.txt). Placing our
+# chain at FORWARD position 1 means the agent's packets are judged before
+# containerlab's accept; allowed destinations RETURN and fall through to the
+# normal forwarding path, blocked ones are dropped.
 iptables -C DOCKER-USER -j "$CHAIN" 2>/dev/null || iptables -I DOCKER-USER -j "$CHAIN"
+# Remove any existing FORWARD jump (a redeploy can leave it stranded below the
+# containerlab rules) and re-insert it at the very top.
+while iptables -C FORWARD -j "$CHAIN" 2>/dev/null; do
+    iptables -D FORWARD -j "$CHAIN"
+done
+iptables -I FORWARD 1 -j "$CHAIN"
 
 for ip in $ips; do
     # allow the lab ranges first (first match wins; RETURN = permit)
@@ -129,6 +150,23 @@ if ! iptables -S "$CHAIN" | grep -q -- "-d ${mgmt}.*-j DROP"; then
     exit 1
 fi
 
+# The FORWARD jump must sit ABOVE containerlab's "clab-ext ACCEPT" rules, or the
+# management drop is bypassed for traffic arriving on the external segment.
+mapfile -t fwd < <(iptables -S FORWARD | grep '^-A FORWARD')
+jpos=0; apos=0
+for i in "${!fwd[@]}"; do
+    [ "$jpos" -eq 0 ] && [[ "${fwd[$i]}" == *"-j $CHAIN" ]] && jpos=$((i + 1))
+    [ "$apos" -eq 0 ] && [[ "${fwd[$i]}" == *clab-ext*ACCEPT* ]] && apos=$((i + 1))
+done
+if [ "$jpos" -eq 0 ]; then
+    echo "ERROR: no FORWARD jump to $CHAIN; containerlab's clab-ext ACCEPT would bypass the lock." >&2
+    exit 1
+fi
+if [ "$apos" -ne 0 ] && [ "$jpos" -gt "$apos" ]; then
+    echo "ERROR: FORWARD jump to $CHAIN is at position $jpos, below containerlab's clab-ext ACCEPT at $apos; it will be bypassed." >&2
+    exit 1
+fi
+
 echo
 echo "Egress lock applied. Rules in $CHAIN:"
 iptables -L "$CHAIN" -n --line-numbers
@@ -144,5 +182,5 @@ It can no longer reach the lab management network ($mgmt) or your real
 physical LAN (192.168.0.0/16).
 
 To remove the lock:  sudo iptables -F $CHAIN
-To remove it entirely:  sudo iptables -D DOCKER-USER -j $CHAIN; sudo iptables -X $CHAIN
+To remove it entirely:  sudo iptables -D FORWARD -j $CHAIN; sudo iptables -D DOCKER-USER -j $CHAIN; sudo iptables -X $CHAIN
 EOF

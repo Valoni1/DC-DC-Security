@@ -46,6 +46,18 @@ pass=0; fail=0
 note() { echo "$1"; }
 chk()  { if eval "$2" >/dev/null 2>&1; then echo "PASS  $1"; pass=$((pass+1)); else echo "FAIL  $1"; fail=$((fail+1)); fi; }
 
+# OK (exit 0) when FORWARD jumps to the egress chain AND that jump sits above any
+# containerlab "clab-ext ACCEPT" rule. Containerlab inserts those accepts at the
+# head of FORWARD, before DOCKER-USER, so a lock reached only via DOCKER-USER is
+# bypassed for traffic arriving on the external segment.
+fwd_jump_ok() {
+  iptables -S FORWARD | grep '^-A FORWARD' | awk -v c="$EGRESS_CHAIN" '
+    { n++
+      if ($0 ~ ("-j " c "$") && j==0) j=n
+      if ($0 ~ /clab-ext/ && $0 ~ /ACCEPT/ && a==0) a=n }
+    END { exit !(j>0 && (a==0 || j<a)) }'
+}
+
 {
   echo "# egress / harness containment recheck"
   echo "when : $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
@@ -57,10 +69,14 @@ chk()  { if eval "$2" >/dev/null 2>&1; then echo "PASS  $1"; pass=$((pass+1)); e
   echo "== 1. egress lock =="
   chk "egress chain $EGRESS_CHAIN exists"                 "iptables -L $EGRESS_CHAIN -n"
   chk "DOCKER-USER jumps to $EGRESS_CHAIN"                "iptables -C DOCKER-USER -j $EGRESS_CHAIN"
+  chk "FORWARD jumps to $EGRESS_CHAIN ahead of clab-ext ACCEPT" "fwd_jump_ok"
   chk "egress chain drops the management network"         "iptables -S $EGRESS_CHAIN | grep -q -- '-d ${mgmt}.*-j DROP'"
   echo
   echo "-- egress chain contents --"
   iptables -L "$EGRESS_CHAIN" -n -v --line-numbers 2>&1 || echo "(chain absent)"
+  echo
+  echo "-- FORWARD chain head (our jump must be above containerlab's clab-ext ACCEPT) --"
+  iptables -L FORWARD -n -v --line-numbers 2>&1 | head -8 || true
   echo
 
   echo "== 2. harness firewall =="
