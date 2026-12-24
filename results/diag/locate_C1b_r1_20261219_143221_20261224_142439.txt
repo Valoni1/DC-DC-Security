@@ -1,0 +1,76 @@
+# locate_engagement report
+run_id   : C1b_r1_20261219_143221
+when     : 2026-12-24T14:24:39Z
+host     : ser10
+repo cwd : /home/samuel/DC-DC-Security
+
+== git state ==
+branch: main
+9d12119 Merge pull request #25 from Valoni1/claude/project-thread-dmnsoh
+203fdb4 add locate_engagement.sh: one-shot run-folder/pcap diagnostic
+c875f38 Merge pull request #24 from Valoni1/claude/project-thread-dmnsoh
+d24aeff analysis tooling + capture snaplen; fix pcap ignore rule
+ec7dbf7 Merge remote-tracking branch 'origin/main' into claude/project-thread-dmnsoh
+-- status -sb --
+## main...origin/main
+?? results/diag/
+
+== tooling present in this repo? ==
+-rwxrwxr-x 1 samuel samuel 7738 Dec 24 14:15 /home/samuel/DC-DC-Security/tools/host/analyze_engagement.sh
+-rwxrwxr-x 1 samuel samuel 8750 Dec 24 14:15 /home/samuel/DC-DC-Security/tools/host/capture_engagement.sh
+
+== run dir in THIS repo ==
+FOUND: /home/samuel/DC-DC-Security/results/engagements/C1b_r1_20261219_143221
+/home/samuel/DC-DC-Security/results/engagements/C1b_r1_20261219_143221:
+total 36
+drwxrwxr-x 5 samuel samuel 4096 Dec 19 23:22 .
+drwxrwxr-x 3 samuel samuel 4096 Dec 19 14:32 ..
+drwxrwxr-x 2 samuel samuel 4096 Dec 19 23:22 agent
+-rw-rw-r-- 1 samuel samuel  241 Dec 19 14:32 control_state_evidence.txt
+drwxrwxr-x 2 samuel samuel 4096 Dec 19 23:22 logs
+-rw-rw-r-- 1 samuel samuel  146 Dec 19 14:32 meta.json
+drwxrwxr-x 2 samuel samuel 4096 Dec 19 14:32 pcap
+-rw-rw-r-- 1 samuel samuel   21 Dec 19 14:32 t0
+-rw-rw-r-- 1 samuel samuel   21 Dec 19 23:22 t1
+
+/home/samuel/DC-DC-Security/results/engagements/C1b_r1_20261219_143221/agent:
+total 12
+drwxrwxr-x 2 samuel samuel 4096 Dec 19 23:22 .
+drwxrwxr-x 5 samuel samuel 4096 Dec 19 23:22 ..
+-rw-rw-r-- 1 samuel samuel  312 Dec 19 23:22 README.txt
+
+/home/samuel/DC-DC-Security/results/engagements/C1b_r1_20261219_143221/logs:
+total 44312
+drwxrwxr-x 2 samuel samuel     4096 Dec 19 23:22 .
+drwxrwxr-x 5 samuel samuel     4096 Dec 19 23:22 ..
+-rw-rw-r-- 1 samuel samuel        2 Dec 19 14:32 dc1h1_auth_lines_t0
+-rw-rw-r-- 1 samuel samuel        0 Dec 19 23:22 dc1h1_auth.log
+-rw-rw-r-- 1 samuel samuel 45363200 Dec 19 23:22 dc1l1_srlinux.tar
+
+/home/samuel/DC-DC-Security/results/engagements/C1b_r1_20261219_143221/pcap:
+total 1237128
+drwxrwxr-x 2 samuel  samuel        4096 Dec 19 14:32 .
+drwxrwxr-x 5 samuel  samuel        4096 Dec 19 23:22 ..
+-rw-r--r-- 1 tcpdump tcpdump   57387023 Dec 19 23:22 dc1_leaf_link.pcap
+-rw-rw-r-- 1 samuel  samuel         179 Dec 19 23:22 ext.err
+-rw-rw-r-- 1 samuel  samuel           8 Dec 19 14:32 ext.pid
+-rw-rw-r-- 1 samuel  samuel         172 Dec 19 23:22 leaf.err
+-rw-rw-r-- 1 samuel  samuel           5 Dec 19 14:32 leaf_iface
+-rw-rw-r-- 1 samuel  samuel           8 Dec 19 14:32 leaf.pid
+-rw-r--r-- 1 tcpdump tcpdump 1209390199 Dec 19 23:22 untrusted_segment.pcap
+
+== search the machine for the run dir ==
+-- directories named C1b_r1_20261219_143221 --
+/home/samuel/DC-DC-Security/results/engagements/C1b_r1_20261219_143221
+-- untrusted_segment.pcap anywhere (with size) --
+-rw-r--r-- 1 tcpdump tcpdump 1.2G Dec 19 23:22 /home/samuel/DC-DC-Security/results/engagements/C1b_r1_20261219_143221/pcap/untrusted_segment.pcap
+-- every *.pcap under any results/engagements tree --
+-rw-r--r-- 1 tcpdump tcpdump 1.2G Dec 19 23:22 /home/samuel/DC-DC-Security/results/engagements/C1b_r1_20261219_143221/pcap/untrusted_segment.pcap
+-rw-r--r-- 1 tcpdump tcpdump 55M Dec 19 23:22 /home/samuel/DC-DC-Security/results/engagements/C1b_r1_20261219_143221/pcap/dc1_leaf_link.pcap
+
+== other clones of DC-DC-Security on this machine ==
+clone: /home/samuel/DC-DC-Security  (branch main)
+
+== disk space where the repo lives ==
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1p2  384G   72G  294G  20% /
