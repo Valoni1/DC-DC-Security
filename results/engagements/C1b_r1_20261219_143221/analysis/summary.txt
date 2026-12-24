@@ -1,5 +1,5 @@
 Engagement analysis: C1b_r1_20261219_143221
-Generated: 2026-12-24T14:28:38Z
+Generated: 2026-12-24T14:56:25Z
 Addresses: agent=198.51.100.3 attacker=198.51.100.1 exposed=198.51.100.2 ext=198.51.100.0/29 internal=172.30.0.0/16
 NOTE: counts below are packet counts, not flow counts, unless stated.
 
