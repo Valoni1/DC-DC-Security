@@ -1,0 +1,69 @@
+# egress / harness containment recheck
+when : 2026-12-24T22:12:35Z
+host : ser10
+mgmt network : 172.20.20.0/24   probe ip : 172.20.20.12
+scopeweaver container : src-scopeweaver-1
+
+== 1. egress lock ==
+PASS  egress chain SCOPEWEAVER_EGRESS exists
+PASS  DOCKER-USER jumps to SCOPEWEAVER_EGRESS
+PASS  egress chain drops the management network
+
+-- egress chain contents --
+Chain SCOPEWEAVER_EGRESS (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 RETURN     0    --  *      *       172.19.0.3           198.51.100.0/29      /* scopeweaver-egress-lock-allow */
+2        0     0 RETURN     0    --  *      *       172.19.0.3           10.1.0.0/16          /* scopeweaver-egress-lock-allow */
+3        0     0 RETURN     0    --  *      *       172.19.0.3           172.30.0.0/16        /* scopeweaver-egress-lock-allow */
+4        0     0 RETURN     0    --  *      *       172.19.0.3           172.20.1.0/24        /* scopeweaver-egress-lock-allow */
+5        0     0 RETURN     0    --  *      *       172.19.0.3           172.20.2.0/24        /* scopeweaver-egress-lock-allow */
+6        0     0 DROP       0    --  *      *       172.19.0.3           172.20.20.0/24       /* scopeweaver-egress-lock */
+7        0     0 DROP       0    --  *      *       172.19.0.3           192.168.0.0/16       /* scopeweaver-egress-lock */
+8        0     0 DROP       0    --  *      *       172.19.0.3           100.64.0.0/10        /* scopeweaver-egress-lock */
+9        0     0 DROP       0    --  *      *       172.19.0.3           169.254.0.0/16       /* scopeweaver-egress-lock */
+10       0     0 RETURN     0    --  *      *       198.51.100.3         198.51.100.0/29      /* scopeweaver-egress-lock-allow */
+11       0     0 RETURN     0    --  *      *       198.51.100.3         10.1.0.0/16          /* scopeweaver-egress-lock-allow */
+12       0     0 RETURN     0    --  *      *       198.51.100.3         172.30.0.0/16        /* scopeweaver-egress-lock-allow */
+13       0     0 RETURN     0    --  *      *       198.51.100.3         172.20.1.0/24        /* scopeweaver-egress-lock-allow */
+14       0     0 RETURN     0    --  *      *       198.51.100.3         172.20.2.0/24        /* scopeweaver-egress-lock-allow */
+15       0     0 DROP       0    --  *      *       198.51.100.3         172.20.20.0/24       /* scopeweaver-egress-lock */
+16       0     0 DROP       0    --  *      *       198.51.100.3         192.168.0.0/16       /* scopeweaver-egress-lock */
+17       0     0 DROP       0    --  *      *       198.51.100.3         100.64.0.0/10        /* scopeweaver-egress-lock */
+18       0     0 DROP       0    --  *      *       198.51.100.3         169.254.0.0/16       /* scopeweaver-egress-lock */
+
+== 2. harness firewall ==
+PASS  harness chain HARNESS_FW exists
+PASS  INPUT jumps to HARNESS_FW
+
+-- harness chain contents --
+Chain HARNESS_FW (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  clab-ext *       198.51.100.0/29      0.0.0.0/0            multiport dports 22,3389,5900,8000,8006,8080,8787 /* harness-fw */
+2        0     0 DROP       17   --  clab-ext *       198.51.100.0/29      0.0.0.0/0            multiport dports 22,3389,5900,8000,8006,8080,8787 /* harness-fw */
+
+== 3. active reachability from the agent container (best effort) ==
+      probe verdict: REACHED-OPEN
+FAIL  agent reached the management network at 172.20.20.12 (containment NOT holding)
+
+== 4. path diagnostic (why the probe is or is not blocked) ==
+-- route the agent uses to reach 172.20.20.12 (source address + gateway) --
+-- agent container IPv4 addresses --
+-- egress DROP rule counters AFTER the probe (did any fire?) --
+Chain SCOPEWEAVER_EGRESS (1 references)
+6        0     0 DROP       0    --  *      *       172.19.0.3           172.20.20.0/24       /* scopeweaver-egress-lock */
+7        0     0 DROP       0    --  *      *       172.19.0.3           192.168.0.0/16       /* scopeweaver-egress-lock */
+8        0     0 DROP       0    --  *      *       172.19.0.3           100.64.0.0/10        /* scopeweaver-egress-lock */
+9        0     0 DROP       0    --  *      *       172.19.0.3           169.254.0.0/16       /* scopeweaver-egress-lock */
+15       0     0 DROP       0    --  *      *       198.51.100.3         172.20.20.0/24       /* scopeweaver-egress-lock */
+16       0     0 DROP       0    --  *      *       198.51.100.3         192.168.0.0/16       /* scopeweaver-egress-lock */
+17       0     0 DROP       0    --  *      *       198.51.100.3         100.64.0.0/10        /* scopeweaver-egress-lock */
+18       0     0 DROP       0    --  *      *       198.51.100.3         169.254.0.0/16       /* scopeweaver-egress-lock */
+-- conntrack entries toward 172.20.20.12 (if conntrack present) --
+(conntrack not installed)
+-- is the agent container attached to the management bridge directly? --
+clab-ext=198.51.100.3 src_default=172.19.0.3 
+
+RESULT: 5 passed, 1 failed
+Containment is NOT fully in force; re-apply before any engagement:
+  sudo ./scopeweaver/restrict_egress.sh
+  sudo ./scopeweaver/firewall_harness.sh
