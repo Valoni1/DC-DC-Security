@@ -98,7 +98,7 @@ if [ -n "$EXT_BR" ]; then
 fi
 sleep 1
 echo "-- firing probe from the agent container to ${PROBE_IP}:${PROBE_PORT} --"
-timeout 12 docker exec "$cid" python3 - "$PROBE_IP" "$PROBE_PORT" <<'PY' 2>&1 || true
+timeout 12 docker exec -i "$cid" python3 - "$PROBE_IP" "$PROBE_PORT" <<'PY' 2>&1 || true
 import socket, sys
 ip, port = sys.argv[1], int(sys.argv[2])
 s = socket.socket(); s.settimeout(4)
