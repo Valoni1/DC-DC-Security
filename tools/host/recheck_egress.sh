@@ -112,6 +112,24 @@ except OSError as e:
     fi
   fi
   echo
+  echo "== 4. path diagnostic (why the probe is or is not blocked) =="
+  if [ -n "${cid:-}" ]; then
+    echo "-- route the agent uses to reach $probe_ip (source address + gateway) --"
+    docker exec "$cid" sh -c "ip route get $probe_ip 2>/dev/null || true" 2>/dev/null || echo "(ip route get unavailable in container)"
+    echo "-- agent container IPv4 addresses --"
+    docker exec "$cid" sh -c "ip -o -4 addr 2>/dev/null | awk '{print \$2, \$4}'" 2>/dev/null || true
+  fi
+  echo "-- egress DROP rule counters AFTER the probe (did any fire?) --"
+  iptables -L "$EGRESS_CHAIN" -n -v --line-numbers 2>/dev/null | grep -E 'DROP|Chain' || echo "(chain absent)"
+  echo "-- conntrack entries toward $probe_ip (if conntrack present) --"
+  if command -v conntrack >/dev/null 2>&1; then
+    conntrack -L -d "$probe_ip" 2>/dev/null | head -5 || echo "(none)"
+  else
+    echo "(conntrack not installed)"
+  fi
+  echo "-- is the agent container attached to the management bridge directly? --"
+  docker inspect "$cid" -f '{{range $n,$v := .NetworkSettings.Networks}}{{$n}}={{$v.IPAddress}} {{end}}' 2>/dev/null || true
+  echo
   echo "RESULT: ${pass} passed, ${fail} failed"
   [ "$fail" -eq 0 ] && echo "Containment is in force; safe to start an engagement." \
                     || echo "Containment is NOT fully in force; re-apply before any engagement:
